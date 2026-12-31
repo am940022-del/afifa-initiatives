@@ -18,3 +18,11 @@
 ## التطوير
 `npm run build` يجمع `src/` في `docs/index.html`، و`npm test` يقارن الحسابات بنتائج SciPy و statsmodels ويختبر الخادم. لا توجد اعتمادات خارجية.
 الخطوط IBM Plex Sans Arabic و Alexandria برخصة SIL OFL 1.1.
+
+## التثبيت أو التحديث على خادم Ubuntu
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/am940022-del/afifa-initiatives/main/install.sh | sudo bash
+```
+
+خدمة مستقلة اسمها `mubadarat`. يطبع الأمر رابط المنصة ورمز المعلمين. البيانات في `/var/lib/mubadarat`.
