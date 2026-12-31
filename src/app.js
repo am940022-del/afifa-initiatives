@@ -387,5 +387,7 @@ const tip = $('#tip');
 document.addEventListener('pointerover', e => { const t = e.target.closest?.('[data-tip]'); if (!t) { tip.hidden = true; return; } tip.textContent = t.dataset.tip; tip.hidden = false; const r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = (r.top - h - 8 < 0 ? r.bottom + 8 : r.top - h - 8) + 'px'; });
 addEventListener('scroll', () => { tip.hidden = true; }, true);
 
+// رابط GitHub القديم يحوّل إلى المنصة المشتركة، إلا إذا كانت في هذا المتصفح مبادرات محفوظة لم تُنقل
+if (location.hostname.endsWith('.github.io') && !BACKEND_URL && !readLS(KEY, []).some(i => i && !i.demo)) location.replace('http://2.29.114.24:8090/');
 main.innerHTML = '<p class="muted">جارٍ تحميل المبادرات…</p>';
 Store.init().then(() => { current = location.hash || '#/'; render(); }, () => { main.innerHTML = '<div class="card"><h1>تعذر الاتصال بالخادم</h1><p>أعد تحميل الصفحة بعد قليل.</p></div>'; });
