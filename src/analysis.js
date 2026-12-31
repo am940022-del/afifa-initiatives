@@ -122,10 +122,10 @@ const Analysis = (() => {
       if (raw && !(Number.isInteger(v) && v >= c[0] + c[1] && v <= c[0] + c[1] + c[2])) { clash = true; v = null; } // 75% تقع داخل تقدير ج
       return { c, n, p: c.map(x => x / n * 100), mn: v, mastery: v == null ? null : v / n * 100 }; };
     const b = side('before'), a = side('after'), excluded = { missing: 0, invalid };
-    if (!a) return { ...thin('أدخل عدد الطلبة في كل تقدير بعد المبادرة، أو ارفع ملف Excel.'), excluded };
+    if (!a) return { ...thin('أدخل عدد الطلبة في كل تقدير، أو ارفع ملف Excel.'), excluded };
     const r = { ok: true, type: 'grades', before: b, after: a, excluded, notes: clash ? ['عدد المتقنين لا يتوافق مع أعداد التقديرات، فلم تُحسب نسبة الإتقان. يجب ألا يقل عن مجموع أ و ب، وألا يزيد على مجموع أ و ب و ج.'] : [] };
     if (!b) return { ...r, verdict: 'info', headline: `تقدير أ: ${count(a.c[0], a.n, a.p[0])}${a.mn == null ? '' : `، ونسبة الإتقان ${pct(a.mastery)}`}`,
-      text: `حصل ${a.c[0]} من أصل ${a.n} من الطلبة على تقدير أ في المادة، أي ${pct(a.p[0])}.${a.mn == null ? '' : ` وبلغ عدد المتقنين (${MASTERY}% فأكثر) ${count(a.mn, a.n, a.mastery)}.`}`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+      text: `حصل ${a.c[0]} من أصل ${a.n} من الطلبة على تقدير أ في المادة، أي ${pct(a.p[0])}.${a.mn == null ? '' : ` وبلغ عدد المتقنين (${MASTERY}% فأكثر) ${count(a.mn, a.n, a.mastery)}.`}`, limit: 'تصف هذه النتائج مستوى الطلبة بعد تنفيذ المبادرة.' };
     const dA = turn(a.p[0] - b.p[0]), dM = a.mn == null || b.mn == null ? 0 : turn(a.mastery - b.mastery), dir = dA * dM < 0 ? 0 : dA || dM;
     if (dA * dM < 0) r.notes.push('تغيرت نسبة تقدير أ ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع التقديرات كاملًا.');
     return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none',
@@ -142,12 +142,12 @@ const Analysis = (() => {
       if (v[1] == null) { missing++; continue; }
       rows.push({ text: String(r.text || '').trim() || 'بلا اسم', before: v[0], after: v[1] });
     }
-    const excluded = { missing: 0, invalid }, notes = missing ? [`استُبعد ${missing} من الصفوف لعدم وجود نسبة بعد المبادرة.`] : [];
+    const excluded = { missing: 0, invalid }, notes = missing ? [`استُبعد ${missing} من الصفوف لعدم وجود النسبة.`] : [];
     if (!rows.length) return { ...thin('ارفع ملف Excel لنسبة الإتقان، أو أدخل النسبة لكل صف أو مهارة (من 0 إلى 100).'), excluded };
     const both = rows.filter(r => r.before != null), r = { ok: true, type: 'mastery', rows, excluded, notes }, best = [...rows].sort((x, y) => y.after - x.after)[0], low = [...rows].sort((x, y) => x.after - y.after)[0];
     const ends = rows.length > 1 ? ` وأعلى نسبة في «${best.text}» (${pct(best.after)})، وأدناها في «${low.text}» (${pct(low.after)}).` : '';
     if (rows.length > 1) notes.push('المتوسط العام متوسط بسيط للنسب، ولا يراعي اختلاف أعداد الطلبة بين الصفوف.');
-    if (!both.length) { const a = S.mean(rows.map(x => x.after)); return { ...r, before: null, after: a, verdict: 'info', headline: `بلغ متوسط نسبة الإتقان ${pct(a)}`, text: `بلغ متوسط نسبة الإتقان ${pct(a)}.${ends}`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' }; }
+    if (!both.length) { const a = S.mean(rows.map(x => x.after)); return { ...r, before: null, after: a, verdict: 'info', headline: `بلغ متوسط نسبة الإتقان ${pct(a)}`, text: `بلغ متوسط نسبة الإتقان ${pct(a)}.${ends}`, limit: 'تصف هذه النتائج مستوى الطلبة بعد تنفيذ المبادرة.' }; }
     if (both.length < rows.length) notes.push(`حُسب متوسط المقارنة من ${both.length} من أصل ${rows.length} من الصفوف، لأن الباقي بلا نسبة سابقة.`);
     const b = S.mean(both.map(x => x.before)), a = S.mean(both.map(x => x.after)), d = turn(a - b), up = both.filter(x => x.after > x.before).length;
     return { ...r, before: b, after: a, verdict: d > 0 ? 'pos' : d < 0 ? 'neg' : 'none', headline: d ? `${d > 0 ? 'ارتفع' : 'انخفض'} متوسط نسبة الإتقان من ${pct(b)} إلى ${pct(a)}` : `بقي متوسط نسبة الإتقان عند ${pct(a)}`,
@@ -181,7 +181,7 @@ const Analysis = (() => {
     r.hard = hard; r.easy = easy;
     const now = `عدد المتقنين (${MASTERY}% فأكثر) ${count(a.mastery.n, a.n, a.mastery.p)}، والحاصلون على تقدير أ (90% فأكثر) ${count(a.top.n, a.n, a.top.p)}، والناجحون ${count(a.pass.n, a.n, a.pass.p)}، ومتوسط الدرجات ${f(a.mean)} من ${f(a.total)}`;
     if (!b) return { ...r, verdict: 'info', headline: `نسبة الإتقان ${pct(a.mastery.p)}، وتقدير أ ${pct(a.top.p)}`, text: `حُللت نتائج ${a.n} من الطلبة في ${a.items.length} من الأسئلة. ${now}.${weak}`,
-      limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+      limit: 'تصف هذه النتائج مستوى الطلبة بعد تنفيذ المبادرة.' };
     const dm = turn(a.meanP - b.meanP), dk = turn(a.mastery.p - b.mastery.p), dir = dm * dk < 0 ? 0 : dm || dk;
     if (dm * dk < 0) r.notes.push('تغير المتوسط ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع المستويات.');
     return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none', headline: dk ? `${dk > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery.p)} إلى ${pct(a.mastery.p)}` : dm ? `${dm > 0 ? 'ارتفع' : 'انخفض'} متوسط الدرجات من ${pct(b.meanP)} إلى ${pct(a.meanP)}` : 'لم يتغير المتوسط ولا نسبة الإتقان',
@@ -211,7 +211,9 @@ const Analysis = (() => {
     const cmp = rs.filter(r => r.verdict !== 'info'), pos = cmp.filter(r => r.verdict === 'pos').length;
     const out = rs.map(r => r.text);
     if (cmp.length > 1) out.push(pos === cmp.length ? `واتفقت الشواهد القابلة للمقارنة كلها (${pos}) على اتجاه إيجابي، وهذا يعزز الثقة بالنتيجة.` : `وأشار ${pos} من أصل ${cmp.length} من الشواهد إلى نتيجة إيجابية، ويحتاج الباقي إلى تفسير.`);
-    out.push('حدود النتيجة: ' + [...new Set(rs.map(r => r.limit))].join(' '));
+    const info = rs.filter(r => r.verdict === 'info'), lim = [...new Set(rs.filter(r => r.verdict !== 'info').map(r => r.limit))];
+    if (info.length) out.push(info[0].limit);
+    if (lim.length) out.push('ملاحظة على المقارنة: ' + lim.join(' '));
     return out.join('\n\n');
   }
   return { num, f, pText, run, impactText, BANDS, MASTERY, HARD, OPT };
