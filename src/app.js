@@ -388,6 +388,6 @@ document.addEventListener('pointerover', e => { const t = e.target.closest?.('[d
 addEventListener('scroll', () => { tip.hidden = true; }, true);
 
 // رابط GitHub القديم يحوّل إلى المنصة المشتركة، إلا إذا كانت في هذا المتصفح مبادرات محفوظة لم تُنقل
-if (location.hostname.endsWith('.github.io') && !BACKEND_URL && !readLS(KEY, []).some(i => i && !i.demo)) location.replace('http://2.29.114.24:8090/');
+if (location.hostname.endsWith('.github.io') && !BACKEND_URL && !readLS(KEY, []).some(i => i && !i.demo)) location.replace('https://afifa.2-29-114-24.sslip.io/');
 main.innerHTML = '<p class="muted">جارٍ تحميل المبادرات…</p>';
 Store.init().then(() => { current = location.hash || '#/'; render(); }, () => { main.innerHTML = '<div class="card"><h1>تعذر الاتصال بالخادم</h1><p>أعد تحميل الصفحة بعد قليل.</p></div>'; });
