@@ -11,8 +11,8 @@ function backend(code = 'رمز-المدرسة') {
 module.exports = backend;
 if (require.main === module || process.env.NODE_TEST_CONTEXT) test('جدول Google: الرمز والحفظ والتعارض والحذف', () => {
   const b = backend(), call = (o, code = 'رمز-المدرسة') => b(JSON.stringify({ code, ...o }));
-  assert.equal(backend('ضع-الرمز-هنا')(JSON.stringify({ code: 'ضع-الرمز-هنا', action: 'list' })).status, 503);
-  assert.equal(call({ action: 'list' }, 'x').status, 401);
+  assert.equal(backend('ضع-الرمز-هنا')(JSON.stringify({ code: 'ضع-الرمز-هنا', action: 'save' })).status, 503);
+  assert.equal(call({ action: 'list' }, '').status, 200); assert.equal(call({ action: 'delete', id: 'a' }, 'x').status, 401); assert.equal(call({ action: 'save', id: 'a', item: { title: 'x' } }, '').status, 401);
   assert.deepEqual(call({ action: 'list' }).data, []);
   const big = '=1+1 "' + 'س'.repeat(130000);
   assert.equal(call({ action: 'save', id: 'a', item: { title: '=IMPORTXML(1)', summary: big, rev: 0 } }).data.rev, 1);
@@ -21,6 +21,6 @@ if (require.main === module || process.env.NODE_TEST_CONTEXT) test('جدول Goo
   assert.equal(call({ action: 'save', id: 'a', item: { title: 'قصير', rev: 1 } }).data.rev, 2);
   assert.equal(call({ action: 'list' }).data[0].title, 'قصير');
   call({ action: 'delete', id: 'a' }); assert.deepEqual(call({ action: 'list' }).data, []);
-  for (let i = 0; i < 31; i++) call({ action: 'list' }, 'x');
-  assert.equal(call({ action: 'list' }, 'x').status, 429); assert.equal(call({ action: 'list' }).status, 200);
+  for (let i = 0; i < 31; i++) call({ action: 'delete', id: 'a' }, 'x');
+  assert.equal(call({ action: 'delete', id: 'a' }, 'x').status, 429); assert.equal(call({ action: 'list' }).status, 200);
 });

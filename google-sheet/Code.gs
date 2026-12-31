@@ -11,6 +11,7 @@ function doPost(e) {
     const q = JSON.parse(e.postData.contents);
     const cache = CacheService.getScriptCache();
     if (SCHOOL_CODE === 'ضع-الرمز-هنا' || SCHOOL_CODE.length < 8) return reply(503);
+    if (q.action === 'list') return reply(200, active()); // المشاهدة للجميع، والرمز للإضافة والتعديل والحذف
     if (q.code !== SCHOOL_CODE) {
       const n = Number(cache.get('fails') || 0);
       if (n >= 30) return reply(429);
@@ -24,7 +25,6 @@ function doPost(e) {
 }
 function handle(q) {
   const sh = sheet(), rows = sh.getDataRange().getValues().slice(1);
-  if (q.action === 'list') return reply(200, rows.filter(r => r[0] && r[6] !== 'محذوفة').map(parse));
   if (!/^[\w-]{1,64}$/.test(q.id || '')) return reply(400);
   const at = rows.findIndex(r => String(r[0]) === q.id && r[6] !== 'محذوفة');
   if (q.action === 'delete') { // يبقى الصف في الجدول ويمكن استرجاعه بمسح خانة الحالة
@@ -47,6 +47,7 @@ function handle(q) {
   sh.getRange(at >= 0 ? at + 2 : sh.getLastRow() + 1, 1, 1, row.length).setValues([row.map(v => v === '' || v == null ? '' : "'" + v)]);
   return reply(200, o);
 }
+function active() { return sheet().getDataRange().getValues().slice(1).filter(r => r[0] && r[6] !== 'محذوفة').map(parse); }
 function parse(r) { return JSON.parse(r.slice(7).join('')); }
 function sheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();

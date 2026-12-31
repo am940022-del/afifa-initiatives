@@ -46,11 +46,17 @@ const Store = {
   isPublic(i) { return this.published.some(p => p.id === i.id && p.updatedAt >= i.updatedAt); },
   async sheet(path, opt) { // Google يقبل طلبًا بسيطًا من نوع نص فقط
     const id = path.split('/')[1], action = { PUT: 'save', DELETE: 'delete' }[opt.method] || 'list';
-    const res = await fetch(BACKEND_URL, { method: 'POST', body: JSON.stringify({ code: sessionStorage.getItem(CODE) || '', action, id: id && decodeURIComponent(id), item: opt.body && JSON.parse(opt.body) }) });
-    const r = await res.json();
-    if (r.status === 409) throw new Conflict();
-    if (r.status !== 200) throw Object.assign(new Error('http'), { status: r.status });
-    return r.data;
+    const send = async code => (await fetch(BACKEND_URL, { method: 'POST', body: JSON.stringify({ code, action, id: id && decodeURIComponent(id), item: opt.body && JSON.parse(opt.body) }) })).json();
+    let code = sessionStorage.getItem(CODE) || '', bad = '';
+    for (;;) {
+      if (action !== 'list' && !code) { code = await askCode(bad); if (!code) throw Object.assign(new Error('cancel'), { status: 'cancel' }); }
+      const r = await send(code);
+      if (r.status === 401) { sessionStorage.removeItem(CODE); code = ''; bad = 'الرمز غير صحيح.'; continue; }
+      if (r.status === 409) throw new Conflict();
+      if (r.status !== 200) throw Object.assign(new Error('http'), { status: r.status });
+      if (code) sessionStorage.setItem(CODE, code);
+      return r.data;
+    }
   },
   async api(path, opt = {}) {
     if (this.mode === 'sheet') return this.sheet(path, opt);
@@ -86,6 +92,7 @@ const Store = {
   persist(next) { localStorage.setItem(KEY, JSON.stringify(next.filter(i => !this.published.includes(i)))); this.items = next; },
   async save(i, keepTime) {
     i = { ...i, updatedAt: keepTime && i.updatedAt || Date.now() };
+    if (this.mode === 'sheet') i = nameless(i); // الجدول معروض للجميع، فلا تُرسل أسماء الطلبة
     if (this.mode !== 'local') i = normalize(await this.api('initiatives/' + encodeURIComponent(i.id), { method: 'PUT', body: JSON.stringify(i) }));
     else await this.load(); // قد تكون نافذة أخرى حفظت بيانات جديدة
     const rest = this.items.filter(x => x.id !== i.id);
@@ -99,9 +106,21 @@ const Store = {
     this.mode !== 'local' ? this.items = rest : this.persist(rest);
   },
 };
+function askCode(bad) {
+  return new Promise(done => {
+    const d = document.createElement('dialog');
+    d.innerHTML = `<form method="dialog" class="stack"><h2>رمز المدرسة</h2><p>يلزم الرمز للإضافة أو التعديل أو الحذف.</p><input type="password" aria-label="رمز المدرسة" autocomplete="current-password">${bad ? `<p role="alert" style="color:var(--bad)">${bad}</p>` : ''}<div class="row"><button class="btn pri" value="ok">متابعة</button><button class="btn quiet" value="no" type="button">إلغاء</button></div></form>`;
+    document.body.append(d); d.showModal(); $('input', d).focus();
+    $('[value=no]', d).onclick = () => d.close('no');
+    d.onclose = () => { const v = d.returnValue === 'ok' ? $('input', d).value.trim() : ''; d.remove(); done(v); };
+  });
+}
 async function guard(fn) {
   try { return await fn(); } catch (e) {
     if (e.status === 401) { login(); return; }
+    if (e.status === 'cancel') return toast('لم يُحفظ التغيير، لأن الرمز لم يُدخل.');
+    if (e.status === 429) return toast('محاولات كثيرة برمز خاطئ. انتظر دقيقة ثم حاول.', 6000);
+    if (e.status === 503) return toast('لم يُضبط رمز المدرسة في جدول Google بعد.', 6000);
     toast(e instanceof Conflict ? 'عُدّلت هذه المبادرة من جهاز آخر بعد فتحك لها. انسخ تعديلاتك ثم أعد تحميل الصفحة.' : e.name === 'QuotaExceededError' ? 'مساحة التخزين في المتصفح ممتلئة. صدّر نسخة ثم احذف مبادرات قديمة.' : 'لم يتم الحفظ. تحقق من الاتصال ثم حاول مرة أخرى.', 7000);
   }
 }
@@ -116,7 +135,7 @@ const download = (name, text, type) => { const a = document.createElement('a'); 
 /* ---------- الصفحات ---------- */
 function home() {
   const all = Store.items, n = all.length, people = Stats.sum(all.map(i => num(i.count) || 0));
-  if (!n) return `<div class="stack-l"><section class="stack"><h1>كل مبادرة لها أثر. هنا نقيسه.</h1><p>يسجل كل تخصص مبادرته ونبذة عنها وطريقة قياس أثرها. تحلل المنصة البيانات وترسمها وتكتب صياغة الأثر.</p><div class="row"><a class="btn pri" href="#/new">أضف أول مبادرة</a><button class="btn" data-act="examples">استعرض بأمثلة</button><a class="btn quiet" href="#/guide">كيف نقيس الأثر؟</a></div><p class="small muted">الأمثلة ببيانات مصطنعة، ويمكن حذفها في أي وقت.</p></section></div>`;
+  if (!n) return `<div class="stack-l"><section class="stack"><h1>كل مبادرة لها أثر. هنا نقيسه.</h1><p>يسجل كل تخصص مبادرته ونبذة عنها وطريقة قياس أثرها. تحلل المنصة البيانات وترسمها وتكتب صياغة الأثر.</p><div class="row"><a class="btn pri" href="#/new">أضف أول مبادرة</a>${Store.mode === 'local' ? '<button class="btn" data-act="examples">استعرض بأمثلة</button>' : ''}<a class="btn quiet" href="#/guide">كيف نقيس الأثر؟</a></div>${Store.mode === 'local' ? '<p class="small muted">الأمثلة ببيانات مصطنعة، ويمكن حذفها في أي وقت.</p>' : ''}</section></div>`;
   const rs = all.map(i => ({ i, rs: results(i).filter(x => x.r.ok) })), measured = rs.filter(x => x.rs.length).length;
   const tests = rs.flatMap(({ i, rs }) => rs.filter(x => x.r.type === 'test').map(({ m, r }) => ({ id: i.id, title: i.title, sub: i.specialty + (m.title ? `، ${m.title}` : '') + (i.demo ? ' (مثال)' : ''), r }))).sort((a, b) => b.r.main.d - a.r.main.d);
   const rates = rs.flatMap(({ i, rs }) => rs.flatMap(({ m, r }) => { const t = i.title + (i.demo ? ' (مثال)' : ''); return r.type === 'grades' ? [{ t: `${t}: الحاصلون على تقدير أ`, b: r.before?.p[0], a: r.after.p[0] }, ...(r.after.mn == null ? [] : [{ t: `${t}: نسبة الإتقان`, b: r.before?.mastery ?? null, a: r.after.mastery }])] : r.type === 'exam' ? [{ t: `${t}: الحاصلون على تقدير أ`, b: r.before?.top.p, a: r.after.top.p }, { t: `${t}: نسبة الإتقان`, b: r.before?.mastery.p, a: r.after.mastery.p }] : r.type === 'mastery' ? [{ t: `${t}: نسبة الإتقان`, b: r.before, a: r.after }] : []; }));
