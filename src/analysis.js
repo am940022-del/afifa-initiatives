@@ -3,7 +3,7 @@ const Analysis = (() => {
   const S = typeof Stats !== 'undefined' ? Stats : require('./stats.js');
   const num = v => {
     if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-    const s = String(v ?? '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g, '.').replace(/[−–]/g, '-');
+    const s = String(v ?? '').trim().replace(/\s*[%٪]$/, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g, '.').replace(/[−–]/g, '-');
     return s !== '' && /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? Number(s) : null;
   };
   const f = (x, k = 2) => { if (x == null || !Number.isFinite(x)) return '—'; const s = String(+Math.abs(x).toFixed(k)); return (x < 0 && +s !== 0 ? '\u200e-' : '') + s; };
@@ -112,6 +112,80 @@ const Analysis = (() => {
       limit: 'نتائج المقابلات تفسر كيف حدث الأثر ولماذا، ولا تقيس مقداره. يُستحسن دعمها باختبار أو ملاحظة.' };
   }
 
+  const pct = x => f(x, 1) + '%', turn = d => Math.abs(d) < 0.05 ? 0 : Math.sign(d);
+  const CUTS = ['أ فقط', 'أ و ب', 'أ و ب و ج', 'أ إلى د'];
+  function grades(m) {
+    const cut = Math.min(3, Math.max(0, num(m.cut) ?? 1)); let invalid = 0;
+    const col = k => BANDS.map((_, i) => { const raw = String(m.rows?.[i]?.[k] ?? '').trim(), v = num(raw); if (raw && (v == null || v < 0 || !Number.isInteger(v))) { invalid++; return 0; } return v || 0; });
+    const side = c => { const n = S.sum(c); return n ? { c, n, p: c.map(x => x / n * 100), mastery: S.sum(c.slice(0, cut + 1)) / n * 100 } : null; };
+    const b = side(col('before')), a = side(col('after')), excluded = { missing: 0, invalid };
+    if (!a) return { ...thin('أدخل عدد الطلبة في كل تقدير بعد المبادرة، أو ارفع ملف Excel.'), excluded };
+    const r = { ok: true, type: 'grades', before: b, after: a, cut, excluded, notes: [] }, def = `نسبة الإتقان (الحاصلون على ${CUTS[cut]})`;
+    if (!b) return { ...r, verdict: 'info', headline: `حصل ${a.c[0]} من أصل ${a.n} على تقدير أ (${pct(a.p[0])})`,
+      text: `حصل ${a.c[0]} من أصل ${a.n} من الطلبة على تقدير أ في المادة، أي ${pct(a.p[0])}. وبلغت ${def} ${pct(a.mastery)}.`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+    const dA = turn(a.p[0] - b.p[0]), dM = turn(a.mastery - b.mastery), dir = dA * dM < 0 ? 0 : dA || dM;
+    if (dA * dM < 0) r.notes.push('تغيرت نسبة تقدير أ ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع التقديرات كاملًا.');
+    return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none',
+      headline: dA ? `${dA > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الحاصلين على تقدير أ من ${pct(b.p[0])} إلى ${pct(a.p[0])}` : `بقيت نسبة الحاصلين على تقدير أ عند ${pct(a.p[0])}`,
+      text: `كان عدد الحاصلين على تقدير أ ${b.c[0]} من أصل ${b.n} (${pct(b.p[0])}) قبل المبادرة، وأصبح ${a.c[0]} من أصل ${a.n} (${pct(a.p[0])}) بعدها. وتغيرت ${def} من ${pct(b.mastery)} إلى ${pct(a.mastery)}.`,
+      limit: 'مقارنة التقديرات وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
+  }
+  function mastery(m) {
+    let invalid = 0, missing = 0; const rows = [];
+    for (const r of m.rows || []) {
+      const raw = [r.before, r.after].map(x => String(x ?? '').trim()), v = raw.map(num);
+      if (!raw[0] && !raw[1]) continue;
+      if (v.some((x, i) => raw[i] && (x == null || x < 0 || x > 100))) { invalid++; continue; }
+      if (v[1] == null) { missing++; continue; }
+      rows.push({ text: String(r.text || '').trim() || 'بلا اسم', before: v[0], after: v[1] });
+    }
+    const excluded = { missing: 0, invalid }, notes = missing ? [`استُبعد ${missing} من الصفوف لعدم وجود نسبة بعد المبادرة.`] : [];
+    if (!rows.length) return { ...thin('ارفع ملف Excel لنسبة الإتقان، أو أدخل النسبة لكل صف أو مهارة (من 0 إلى 100).'), excluded };
+    const both = rows.filter(r => r.before != null), r = { ok: true, type: 'mastery', rows, excluded, notes }, best = [...rows].sort((x, y) => y.after - x.after)[0], low = [...rows].sort((x, y) => x.after - y.after)[0];
+    const ends = rows.length > 1 ? ` وأعلى نسبة في «${best.text}» (${pct(best.after)})، وأدناها في «${low.text}» (${pct(low.after)}).` : '';
+    if (rows.length > 1) notes.push('المتوسط العام متوسط بسيط للنسب، ولا يراعي اختلاف أعداد الطلبة بين الصفوف.');
+    if (!both.length) { const a = S.mean(rows.map(x => x.after)); return { ...r, before: null, after: a, verdict: 'info', headline: `بلغ متوسط نسبة الإتقان ${pct(a)}`, text: `بلغ متوسط نسبة الإتقان ${pct(a)}.${ends}`, limit: 'لا توجد نسب إتقان سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' }; }
+    if (both.length < rows.length) notes.push(`حُسب متوسط المقارنة من ${both.length} من أصل ${rows.length} من الصفوف، لأن الباقي بلا نسبة سابقة.`);
+    const b = S.mean(both.map(x => x.before)), a = S.mean(both.map(x => x.after)), d = turn(a - b), up = both.filter(x => x.after > x.before).length;
+    return { ...r, before: b, after: a, verdict: d > 0 ? 'pos' : d < 0 ? 'neg' : 'none', headline: d ? `${d > 0 ? 'ارتفع' : 'انخفض'} متوسط نسبة الإتقان من ${pct(b)} إلى ${pct(a)}` : `بقي متوسط نسبة الإتقان عند ${pct(a)}`,
+      text: `تغير متوسط نسبة الإتقان من ${pct(b)} قبل المبادرة إلى ${pct(a)} بعدها، وارتفعت النسبة في ${up} من أصل ${both.length}.${ends}`, limit: 'مقارنة نسب الإتقان وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
+  }
+
+  /* تحليل الورقة الامتحانية: درجات الطلبة في كل سؤال */
+  const HARD = d => d < 0.5 ? ['صعب جدًا', 'neg'] : d < 0.65 ? ['صعب', 'demo'] : d > 0.9 ? ['سهل جدًا', 'pos'] : ['متوسط', 'none'];
+  function paper(set, cut) {
+    if (!set || !set.items?.length) return null;
+    const items = set.items.map(q => ({ q: q.q, max: num(q.max) })), total = S.sum(items.map(q => q.max)); let invalid = 0;
+    const students = (set.rows || []).map(r => {
+      const s = items.map((q, i) => { const raw = String(r.s?.[i] ?? '').trim(), v = num(raw); if (raw && (v == null || v < 0 || v > q.max)) { invalid++; return null; } return v; });
+      return { name: r.name, s, sum: S.sum(s.map(v => v || 0)) };
+    }).filter(r => r.s.some(v => v != null)).map(r => ({ ...r, p: r.sum / total * 100 }));
+    const n = students.length; if (!n || !(total > 0)) return null;
+    const med = a => { const b = [...a].sort((x, y) => x - y), k = b.length >> 1; return b.length % 2 ? b[k] : (b[k - 1] + b[k]) / 2; };
+    const sums = students.map(r => r.sum), m = S.mean(sums), share = t => { const c = students.filter(r => r.p >= t - 1e-9).length; return { n: c, p: c / n * 100 }; };
+    const lv = (set.levels?.length ? set.levels.map(l => ({ name: l.name, min: num(l.min) })) : BANDS.map(b => ({ name: b[0], min: b[1] / 100 * total }))).filter(l => l.min != null).sort((a, b) => b.min - a.min).map(l => ({ ...l, n: 0 }));
+    students.forEach(r => { const l = lv.find(x => r.sum >= x.min - 1e-9) || lv.at(-1); l.n++; r.level = l.name; });
+    return { n, total, invalid, students, mean: m, meanP: m / total * 100, median: med(sums), sd: Math.sqrt(S.mean(sums.map(x => (x - m) ** 2))), hi: Math.max(...sums), lo: Math.min(...sums), top: share(90), mastery: share(cut), pass: share(50), levels: lv.map(l => ({ ...l, p: l.n / n * 100 })),
+      items: items.map((q, i) => { const v = students.map(r => r.s[i]).filter(x => x != null), k = v.length || 1, avg = v.length ? S.mean(v) : 0, pass = v.filter(x => x >= q.max / 2).length; return { ...q, n: v.length, mean: avg, median: v.length ? med(v) : 0, pass, passP: pass / k * 100, full: v.filter(x => x === q.max).length, zero: v.filter(x => x === 0).length, d: avg / q.max }; }).filter(q => q.n) };
+  }
+  function exam(m) {
+    const cut = num(m.cut) || 80, a = paper(m.after, cut), b = paper(m.before, cut), excluded = { missing: 0, invalid: 0 };
+    if (!a) return { ...thin('ارفع ملف تحليل الورقة الامتحانية ليظهر التحليل.'), excluded };
+    const bad = a.invalid + (b ? b.invalid : 0), r = { ok: true, type: 'exam', cut, before: b, after: a, excluded, notes: bad ? [`استُبعدت ${bad} من درجات الأسئلة لأنها غير صالحة أو أعلى من درجة السؤال، فراجعها في الملف.`] : [] };
+    const byD = [...a.items].sort((x, y) => x.d - y.d), hard = byD.filter(q => q.d < 0.5), easy = byD.filter(q => q.d > 0.9), nm = l => l.map(q => q.q).join('، ');
+    const weak = hard.length ? ` والأسئلة الصعبة جدًا (معامل أقل من 0.5): ${nm(hard)}، وتحتاج مهاراتها إلى إعادة تدريس.` : ' ولا توجد أسئلة صعبة جدًا (معامل أقل من 0.5).';
+    if (a.n < 15) r.notes.push('عدد الطلبة قليل (أقل من 15)، فتتأثر النسب كثيرًا بنتيجة طالب واحد.');
+    r.hard = hard; r.easy = easy;
+    const now = `المتوسط ${f(a.mean)} من ${f(a.total)} (${pct(a.meanP)})، وحصل ${a.top.n} على تقدير أ (90% فأكثر)، وبلغت نسبة الإتقان (${cut}% فأكثر) ${pct(a.mastery.p)}، ونسبة النجاح ${pct(a.pass.p)}`;
+    if (!b) return { ...r, verdict: 'info', headline: `نسبة الإتقان ${pct(a.mastery.p)}، ومتوسط الدرجات ${pct(a.meanP)}`, text: `حُللت نتائج ${a.n} من الطلبة في ${a.items.length} من الأسئلة. ${now}.${weak}`,
+      limit: 'لا توجد ورقة سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+    const dm = turn(a.meanP - b.meanP), dk = turn(a.mastery.p - b.mastery.p), dir = dm * dk < 0 ? 0 : dm || dk;
+    if (dm * dk < 0) r.notes.push('تغير المتوسط ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع المستويات.');
+    return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none', headline: dk ? `${dk > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery.p)} إلى ${pct(a.mastery.p)}` : dm ? `${dm > 0 ? 'ارتفع' : 'انخفض'} متوسط الدرجات من ${pct(b.meanP)} إلى ${pct(a.meanP)}` : 'لم يتغير المتوسط ولا نسبة الإتقان',
+      text: `قورنت ورقة ما قبل المبادرة (${b.n} من الطلبة) بورقة ما بعدها (${a.n}). كان المتوسط ${pct(b.meanP)}، ونسبة الإتقان ${pct(b.mastery.p)}، وعدد الحاصلين على تقدير أ ${b.top.n}. وبعد المبادرة: ${now}.${weak}`,
+      limit: 'مقارنة الورقتين وصفية، وتكون أدق إذا تساوتا في الصعوبة وأداهما الطلبة أنفسهم.' };
+  }
+
   const OPT = ['أوافق بشدة', 'أوافق', 'محايد', 'لا أوافق', 'لا أوافق بشدة'];
   function survey(m) {
     const rows = (m.rows || []).filter(r => String(r.text || '').trim()).map(r => {
@@ -127,16 +201,16 @@ const Analysis = (() => {
       limit: 'تقيس الاستبانة آراء المشاركين ورضاهم، ولا تقيس تعلّمهم مباشرة.' };
   }
 
-  const run = m => ({ test, observation, interview, survey })[m.type](m);
+  const run = m => ({ exam, grades, mastery, test, observation, interview, survey })[m.type](m);
   function impactText(ini) {
     const rs = (ini.measures || []).map(run).filter(r => r.ok);
     if (!rs.length) return '';
-    const pos = rs.filter(r => r.verdict === 'pos').length;
+    const cmp = rs.filter(r => r.verdict !== 'info'), pos = cmp.filter(r => r.verdict === 'pos').length;
     const out = rs.map(r => r.text);
-    if (rs.length > 1) out.push(pos === rs.length ? `واتفقت أدوات القياس كلها (${rs.length}) على اتجاه إيجابي، وهذا يعزز الثقة بالنتيجة.` : `ولم تتفق أدوات القياس كلها؛ فقد أشارت ${pos} من أصل ${rs.length} إلى نتيجة إيجابية، ويحتاج الاختلاف إلى تفسير.`);
+    if (cmp.length > 1) out.push(pos === cmp.length ? `واتفقت الشواهد القابلة للمقارنة كلها (${pos}) على اتجاه إيجابي، وهذا يعزز الثقة بالنتيجة.` : `وأشار ${pos} من أصل ${cmp.length} من الشواهد إلى نتيجة إيجابية، ويحتاج الباقي إلى تفسير.`);
     out.push('حدود النتيجة: ' + [...new Set(rs.map(r => r.limit))].join(' '));
     return out.join('\n\n');
   }
-  return { num, f, pText, run, impactText, BANDS, OPT };
+  return { num, f, pText, run, impactText, BANDS, CUTS, HARD, OPT };
 })();
 if (typeof module !== 'undefined') module.exports = Analysis;

@@ -35,7 +35,7 @@ main{padding-block:32px 64px;min-height:60vh;outline:none}
 .facts{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:24px}
 .facts b{display:block;font:700 28px/1.3 var(--head)}.facts span{color:var(--ink2);font-size:14px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:6px;font-size:14px;font-weight:600;line-height:1.7}
-.chip.pos{background:var(--good-b);color:var(--good)}.chip.neg{background:var(--bad-b);color:var(--bad)}.chip.none{background:var(--mid-b);color:var(--mid)}.chip.demo{background:#fbf2dc;color:var(--gold-t)}
+.chip.pos{background:var(--good-b);color:var(--good)}.chip.neg{background:var(--bad-b);color:var(--bad)}.chip.none,.chip.info{background:var(--mid-b);color:var(--mid)}.chip.demo{background:#fbf2dc;color:var(--gold-t)}
 .list{list-style:none;margin:0;padding:0}
 .ini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding-block:16px;border-top:1px solid var(--line);align-items:start}.ini:first-child{border-top:0}
 .ini a{font:600 17px/1.6 var(--head);color:var(--ink);text-decoration:none}.ini a:hover{color:var(--blue);text-decoration:underline}
@@ -64,9 +64,10 @@ main{padding-block:32px 64px;min-height:60vh;outline:none}
 .ax .tk{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--ink2);white-space:nowrap}
 .pairs{columns:2;column-gap:40px;margin-top:8px}.pair{display:flex;align-items:center;gap:8px;height:20px;break-inside:avoid;font-size:13px;color:var(--ink2)}.pair>span{width:22px;text-align:end}
 .pair .ax{flex:1;height:100%;border-bottom:1px solid #eef0f5}.pair .ci{background:var(--neu)}.pair .pt{width:8px;height:8px;margin:-6px}.pair .pt.a{background:var(--blue-l)}
+.items{columns:2;column-gap:40px;margin-top:8px}.item{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 84px;gap:8px;align-items:center;min-height:32px;break-inside:avoid;font-size:14px}.item .trk{margin:0}.item em{font-style:normal;font-size:13px;padding:0 8px;justify-content:center}
 table{border-collapse:collapse;width:100%;font-size:15px}.scroll{overflow-x:auto}
 th,td{padding:8px 12px;text-align:start;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}thead th{font-size:14px;color:var(--ink2);font-weight:600}tbody th{font-weight:400}
-.verdict{border-radius:10px;padding:16px 20px;font:600 18px/1.6 var(--head)}.verdict.pos{background:var(--good-b);color:var(--good)}.verdict.neg{background:var(--bad-b);color:var(--bad)}.verdict.none{background:var(--mid-b);color:var(--mid)}
+.verdict{border-radius:10px;padding:16px 20px;font:600 18px/1.6 var(--head)}.verdict.pos{background:var(--good-b);color:var(--good)}.verdict.neg{background:var(--bad-b);color:var(--bad)}.verdict.none,.verdict.info{background:var(--mid-b);color:var(--mid)}
 .key{display:flex;flex-wrap:wrap;gap:16px 40px}.key div b{display:block;font:600 22px/1.4 var(--head)}.key span{font-size:14px;color:var(--ink2)}
 .notes{margin:0;padding-inline-start:20px}.notes li{margin-block:4px}
 details summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:44px;display:flex;align-items:center;width:fit-content}details summary:before{content:'+';width:20px;font-weight:600}details[open] summary:before{content:'−'}
@@ -88,7 +89,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 #tip{position:fixed;background:var(--ink);color:#fff;font-size:14px;line-height:1.6;padding:6px 10px;border-radius:6px;pointer-events:none;z-index:30;max-width:280px;white-space:pre-line}
 footer{border-top:1px solid var(--line);background:#fff;padding-block:24px}
 .login{max-width:420px;margin:48px auto}
-@media(max-width:700px){h1{font-size:26px}.brand .sch{height:64px}.brand .min{height:42px}nav .btn{margin-inline-start:0}.card{padding:16px}.form{grid-template-columns:minmax(0,1fr)}.pairs{columns:1}.ini{grid-template-columns:minmax(0,1fr)}.ini .side{justify-content:start}.fr{grid-template-columns:minmax(0,1fr)}.fr .ax{height:32px}.fr .t{padding-bottom:0}.fr .t:empty{display:none}.live{padding:12px}}
+@media(max-width:700px){h1{font-size:26px}.brand .sch{height:64px}.brand .min{height:42px}nav .btn{margin-inline-start:0}.card{padding:16px}.form{grid-template-columns:minmax(0,1fr)}.pairs,.items{columns:1}.ini{grid-template-columns:minmax(0,1fr)}.ini .side{justify-content:start}.fr{grid-template-columns:minmax(0,1fr)}.fr .ax{height:32px}.fr .t{padding-bottom:0}.fr .t:empty{display:none}.live{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{@page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:13px}nav,.skip,.noprint,#toast,#tip,details{display:none!important}main{padding-block:16px}.wrap{padding:0;max-width:none}.card{border:0;padding:0}.live{padding:0;background:none}h1{font-size:22px}h2{font-size:17px}.plot{height:150px}.brand .sch{height:70px}.brand .min{height:48px}h2,h3,.lg{break-after:avoid}.plot,.verdict,.key,.hb>div,tr{break-inside:avoid}.two{grid-template-columns:1fr 1fr}.pairs{columns:2}.form{grid-template-columns:1fr 1fr}footer{border:0}}
 </style>
@@ -203,7 +204,7 @@ const Analysis = (() => {
   const S = typeof Stats !== 'undefined' ? Stats : require('./stats.js');
   const num = v => {
     if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-    const s = String(v ?? '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g, '.').replace(/[−–]/g, '-');
+    const s = String(v ?? '').trim().replace(/\s*[%٪]$/, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g, '.').replace(/[−–]/g, '-');
     return s !== '' && /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? Number(s) : null;
   };
   const f = (x, k = 2) => { if (x == null || !Number.isFinite(x)) return '—'; const s = String(+Math.abs(x).toFixed(k)); return (x < 0 && +s !== 0 ? '\u200e-' : '') + s; };
@@ -312,6 +313,80 @@ const Analysis = (() => {
       limit: 'نتائج المقابلات تفسر كيف حدث الأثر ولماذا، ولا تقيس مقداره. يُستحسن دعمها باختبار أو ملاحظة.' };
   }
 
+  const pct = x => f(x, 1) + '%', turn = d => Math.abs(d) < 0.05 ? 0 : Math.sign(d);
+  const CUTS = ['أ فقط', 'أ و ب', 'أ و ب و ج', 'أ إلى د'];
+  function grades(m) {
+    const cut = Math.min(3, Math.max(0, num(m.cut) ?? 1)); let invalid = 0;
+    const col = k => BANDS.map((_, i) => { const raw = String(m.rows?.[i]?.[k] ?? '').trim(), v = num(raw); if (raw && (v == null || v < 0 || !Number.isInteger(v))) { invalid++; return 0; } return v || 0; });
+    const side = c => { const n = S.sum(c); return n ? { c, n, p: c.map(x => x / n * 100), mastery: S.sum(c.slice(0, cut + 1)) / n * 100 } : null; };
+    const b = side(col('before')), a = side(col('after')), excluded = { missing: 0, invalid };
+    if (!a) return { ...thin('أدخل عدد الطلبة في كل تقدير بعد المبادرة، أو ارفع ملف Excel.'), excluded };
+    const r = { ok: true, type: 'grades', before: b, after: a, cut, excluded, notes: [] }, def = `نسبة الإتقان (الحاصلون على ${CUTS[cut]})`;
+    if (!b) return { ...r, verdict: 'info', headline: `حصل ${a.c[0]} من أصل ${a.n} على تقدير أ (${pct(a.p[0])})`,
+      text: `حصل ${a.c[0]} من أصل ${a.n} من الطلبة على تقدير أ في المادة، أي ${pct(a.p[0])}. وبلغت ${def} ${pct(a.mastery)}.`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+    const dA = turn(a.p[0] - b.p[0]), dM = turn(a.mastery - b.mastery), dir = dA * dM < 0 ? 0 : dA || dM;
+    if (dA * dM < 0) r.notes.push('تغيرت نسبة تقدير أ ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع التقديرات كاملًا.');
+    return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none',
+      headline: dA ? `${dA > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الحاصلين على تقدير أ من ${pct(b.p[0])} إلى ${pct(a.p[0])}` : `بقيت نسبة الحاصلين على تقدير أ عند ${pct(a.p[0])}`,
+      text: `كان عدد الحاصلين على تقدير أ ${b.c[0]} من أصل ${b.n} (${pct(b.p[0])}) قبل المبادرة، وأصبح ${a.c[0]} من أصل ${a.n} (${pct(a.p[0])}) بعدها. وتغيرت ${def} من ${pct(b.mastery)} إلى ${pct(a.mastery)}.`,
+      limit: 'مقارنة التقديرات وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
+  }
+  function mastery(m) {
+    let invalid = 0, missing = 0; const rows = [];
+    for (const r of m.rows || []) {
+      const raw = [r.before, r.after].map(x => String(x ?? '').trim()), v = raw.map(num);
+      if (!raw[0] && !raw[1]) continue;
+      if (v.some((x, i) => raw[i] && (x == null || x < 0 || x > 100))) { invalid++; continue; }
+      if (v[1] == null) { missing++; continue; }
+      rows.push({ text: String(r.text || '').trim() || 'بلا اسم', before: v[0], after: v[1] });
+    }
+    const excluded = { missing: 0, invalid }, notes = missing ? [`استُبعد ${missing} من الصفوف لعدم وجود نسبة بعد المبادرة.`] : [];
+    if (!rows.length) return { ...thin('ارفع ملف Excel لنسبة الإتقان، أو أدخل النسبة لكل صف أو مهارة (من 0 إلى 100).'), excluded };
+    const both = rows.filter(r => r.before != null), r = { ok: true, type: 'mastery', rows, excluded, notes }, best = [...rows].sort((x, y) => y.after - x.after)[0], low = [...rows].sort((x, y) => x.after - y.after)[0];
+    const ends = rows.length > 1 ? ` وأعلى نسبة في «${best.text}» (${pct(best.after)})، وأدناها في «${low.text}» (${pct(low.after)}).` : '';
+    if (rows.length > 1) notes.push('المتوسط العام متوسط بسيط للنسب، ولا يراعي اختلاف أعداد الطلبة بين الصفوف.');
+    if (!both.length) { const a = S.mean(rows.map(x => x.after)); return { ...r, before: null, after: a, verdict: 'info', headline: `بلغ متوسط نسبة الإتقان ${pct(a)}`, text: `بلغ متوسط نسبة الإتقان ${pct(a)}.${ends}`, limit: 'لا توجد نسب إتقان سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' }; }
+    if (both.length < rows.length) notes.push(`حُسب متوسط المقارنة من ${both.length} من أصل ${rows.length} من الصفوف، لأن الباقي بلا نسبة سابقة.`);
+    const b = S.mean(both.map(x => x.before)), a = S.mean(both.map(x => x.after)), d = turn(a - b), up = both.filter(x => x.after > x.before).length;
+    return { ...r, before: b, after: a, verdict: d > 0 ? 'pos' : d < 0 ? 'neg' : 'none', headline: d ? `${d > 0 ? 'ارتفع' : 'انخفض'} متوسط نسبة الإتقان من ${pct(b)} إلى ${pct(a)}` : `بقي متوسط نسبة الإتقان عند ${pct(a)}`,
+      text: `تغير متوسط نسبة الإتقان من ${pct(b)} قبل المبادرة إلى ${pct(a)} بعدها، وارتفعت النسبة في ${up} من أصل ${both.length}.${ends}`, limit: 'مقارنة نسب الإتقان وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
+  }
+
+  /* تحليل الورقة الامتحانية: درجات الطلبة في كل سؤال */
+  const HARD = d => d < 0.5 ? ['صعب جدًا', 'neg'] : d < 0.65 ? ['صعب', 'demo'] : d > 0.9 ? ['سهل جدًا', 'pos'] : ['متوسط', 'none'];
+  function paper(set, cut) {
+    if (!set || !set.items?.length) return null;
+    const items = set.items.map(q => ({ q: q.q, max: num(q.max) })), total = S.sum(items.map(q => q.max)); let invalid = 0;
+    const students = (set.rows || []).map(r => {
+      const s = items.map((q, i) => { const raw = String(r.s?.[i] ?? '').trim(), v = num(raw); if (raw && (v == null || v < 0 || v > q.max)) { invalid++; return null; } return v; });
+      return { name: r.name, s, sum: S.sum(s.map(v => v || 0)) };
+    }).filter(r => r.s.some(v => v != null)).map(r => ({ ...r, p: r.sum / total * 100 }));
+    const n = students.length; if (!n || !(total > 0)) return null;
+    const med = a => { const b = [...a].sort((x, y) => x - y), k = b.length >> 1; return b.length % 2 ? b[k] : (b[k - 1] + b[k]) / 2; };
+    const sums = students.map(r => r.sum), m = S.mean(sums), share = t => { const c = students.filter(r => r.p >= t - 1e-9).length; return { n: c, p: c / n * 100 }; };
+    const lv = (set.levels?.length ? set.levels.map(l => ({ name: l.name, min: num(l.min) })) : BANDS.map(b => ({ name: b[0], min: b[1] / 100 * total }))).filter(l => l.min != null).sort((a, b) => b.min - a.min).map(l => ({ ...l, n: 0 }));
+    students.forEach(r => { const l = lv.find(x => r.sum >= x.min - 1e-9) || lv.at(-1); l.n++; r.level = l.name; });
+    return { n, total, invalid, students, mean: m, meanP: m / total * 100, median: med(sums), sd: Math.sqrt(S.mean(sums.map(x => (x - m) ** 2))), hi: Math.max(...sums), lo: Math.min(...sums), top: share(90), mastery: share(cut), pass: share(50), levels: lv.map(l => ({ ...l, p: l.n / n * 100 })),
+      items: items.map((q, i) => { const v = students.map(r => r.s[i]).filter(x => x != null), k = v.length || 1, avg = v.length ? S.mean(v) : 0, pass = v.filter(x => x >= q.max / 2).length; return { ...q, n: v.length, mean: avg, median: v.length ? med(v) : 0, pass, passP: pass / k * 100, full: v.filter(x => x === q.max).length, zero: v.filter(x => x === 0).length, d: avg / q.max }; }).filter(q => q.n) };
+  }
+  function exam(m) {
+    const cut = num(m.cut) || 80, a = paper(m.after, cut), b = paper(m.before, cut), excluded = { missing: 0, invalid: 0 };
+    if (!a) return { ...thin('ارفع ملف تحليل الورقة الامتحانية ليظهر التحليل.'), excluded };
+    const bad = a.invalid + (b ? b.invalid : 0), r = { ok: true, type: 'exam', cut, before: b, after: a, excluded, notes: bad ? [`استُبعدت ${bad} من درجات الأسئلة لأنها غير صالحة أو أعلى من درجة السؤال، فراجعها في الملف.`] : [] };
+    const byD = [...a.items].sort((x, y) => x.d - y.d), hard = byD.filter(q => q.d < 0.5), easy = byD.filter(q => q.d > 0.9), nm = l => l.map(q => q.q).join('، ');
+    const weak = hard.length ? ` والأسئلة الصعبة جدًا (معامل أقل من 0.5): ${nm(hard)}، وتحتاج مهاراتها إلى إعادة تدريس.` : ' ولا توجد أسئلة صعبة جدًا (معامل أقل من 0.5).';
+    if (a.n < 15) r.notes.push('عدد الطلبة قليل (أقل من 15)، فتتأثر النسب كثيرًا بنتيجة طالب واحد.');
+    r.hard = hard; r.easy = easy;
+    const now = `المتوسط ${f(a.mean)} من ${f(a.total)} (${pct(a.meanP)})، وحصل ${a.top.n} على تقدير أ (90% فأكثر)، وبلغت نسبة الإتقان (${cut}% فأكثر) ${pct(a.mastery.p)}، ونسبة النجاح ${pct(a.pass.p)}`;
+    if (!b) return { ...r, verdict: 'info', headline: `نسبة الإتقان ${pct(a.mastery.p)}، ومتوسط الدرجات ${pct(a.meanP)}`, text: `حُللت نتائج ${a.n} من الطلبة في ${a.items.length} من الأسئلة. ${now}.${weak}`,
+      limit: 'لا توجد ورقة سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+    const dm = turn(a.meanP - b.meanP), dk = turn(a.mastery.p - b.mastery.p), dir = dm * dk < 0 ? 0 : dm || dk;
+    if (dm * dk < 0) r.notes.push('تغير المتوسط ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع المستويات.');
+    return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none', headline: dk ? `${dk > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery.p)} إلى ${pct(a.mastery.p)}` : dm ? `${dm > 0 ? 'ارتفع' : 'انخفض'} متوسط الدرجات من ${pct(b.meanP)} إلى ${pct(a.meanP)}` : 'لم يتغير المتوسط ولا نسبة الإتقان',
+      text: `قورنت ورقة ما قبل المبادرة (${b.n} من الطلبة) بورقة ما بعدها (${a.n}). كان المتوسط ${pct(b.meanP)}، ونسبة الإتقان ${pct(b.mastery.p)}، وعدد الحاصلين على تقدير أ ${b.top.n}. وبعد المبادرة: ${now}.${weak}`,
+      limit: 'مقارنة الورقتين وصفية، وتكون أدق إذا تساوتا في الصعوبة وأداهما الطلبة أنفسهم.' };
+  }
+
   const OPT = ['أوافق بشدة', 'أوافق', 'محايد', 'لا أوافق', 'لا أوافق بشدة'];
   function survey(m) {
     const rows = (m.rows || []).filter(r => String(r.text || '').trim()).map(r => {
@@ -327,17 +402,17 @@ const Analysis = (() => {
       limit: 'تقيس الاستبانة آراء المشاركين ورضاهم، ولا تقيس تعلّمهم مباشرة.' };
   }
 
-  const run = m => ({ test, observation, interview, survey })[m.type](m);
+  const run = m => ({ exam, grades, mastery, test, observation, interview, survey })[m.type](m);
   function impactText(ini) {
     const rs = (ini.measures || []).map(run).filter(r => r.ok);
     if (!rs.length) return '';
-    const pos = rs.filter(r => r.verdict === 'pos').length;
+    const cmp = rs.filter(r => r.verdict !== 'info'), pos = cmp.filter(r => r.verdict === 'pos').length;
     const out = rs.map(r => r.text);
-    if (rs.length > 1) out.push(pos === rs.length ? `واتفقت أدوات القياس كلها (${rs.length}) على اتجاه إيجابي، وهذا يعزز الثقة بالنتيجة.` : `ولم تتفق أدوات القياس كلها؛ فقد أشارت ${pos} من أصل ${rs.length} إلى نتيجة إيجابية، ويحتاج الاختلاف إلى تفسير.`);
+    if (cmp.length > 1) out.push(pos === cmp.length ? `واتفقت الشواهد القابلة للمقارنة كلها (${pos}) على اتجاه إيجابي، وهذا يعزز الثقة بالنتيجة.` : `وأشار ${pos} من أصل ${cmp.length} من الشواهد إلى نتيجة إيجابية، ويحتاج الباقي إلى تفسير.`);
     out.push('حدود النتيجة: ' + [...new Set(rs.map(r => r.limit))].join(' '));
     return out.join('\n\n');
   }
-  return { num, f, pText, run, impactText, BANDS, OPT };
+  return { num, f, pText, run, impactText, BANDS, CUTS, HARD, OPT };
 })();
 if (typeof module !== 'undefined') module.exports = Analysis;
 
@@ -392,10 +467,19 @@ const Charts = (() => {
   const seg = (parts, names, cls, total) => `<div class="trk">${parts.map((v, i) => v ? `<i class="${cls[i]}" style="flex:${v}" data-tip="${esc(`${names[i]}: ${f(v)} (${f(v / total * 100, 0)}%)`)}"></i>` : '').join('')}</div>`;
   const one = (v, max, c, n) => `<div class="trk"><i class="${c}" style="width:${v / max * 100}%;border-radius:4px 0 0 4px" data-tip="${esc(`${n}: ${f(v)}`)}"></i></div>`;
   const obs = r => `<h3>متوسط كل معيار من ${r.scale}</h3>${legend([['c-bl', 'قبل'], ['c-b', 'بعد']])}<div class="hb">${r.rows.map(q => line(q.text, `من ${f(q.before)} إلى ${f(q.after)}`, one(q.before, r.scale, 'c-bl', 'قبل') + one(q.after, r.scale, 'c-b', 'بعد'))).join('')}</div>`;
+  const tone = [['c-bl', 'قبل'], ['c-b', 'بعد']];
+  const grades = r => { const s = [[r.before, ...tone[0]], [r.after, ...tone[1]]].filter(x => x[0]), top = Math.max(25, Math.ceil(Math.max(...s.flatMap(x => x[0].p)) / 20) * 20);
+    return `<h3>نسبة الطلبة في كل تقدير</h3>${s.length > 1 ? legend(s.map(x => [x[1], x[2]])) : ''}${columns({ max: top, unit: '%', label: 'نسبة الطلبة في كل تقدير، والأعداد في الجدول', groups: Analysis.BANDS.map((b, i) => ({ name: b[0], bars: s.map(x => ({ v: x[0].p[i], c: x[1], name: `تقدير ${b[0]}، ${x[2]} (العدد ${x[0].c[i]} من ${x[0].n})` })) })) })}`; };
+  const rate = (t, b, a) => line(t, b == null ? `${f1(a)}%` : `من ${f1(b)}% إلى ${f1(a)}%`, (b == null ? '' : one(b, 100, 'c-bl', 'قبل')) + one(a, 100, 'c-b', b == null ? 'النسبة' : 'بعد'));
+  const mastery = r => `<h3>نسبة الإتقان لكل صف أو مهارة</h3>${r.before != null ? legend(tone) : ''}<div class="hb">${r.rows.map(q => rate(q.text, q.before, q.after)).join('')}</div>`;
+  const exam = r => { const A = r.after, B = r.before, same = B && B.levels.map(l => l.name).join() === A.levels.map(l => l.name).join(), s = [...(same ? [[B, ...tone[0]]] : []), [A, ...tone[1]]], top = Math.max(25, Math.ceil(Math.max(...s.flatMap(x => x[0].levels.map(l => l.p))) / 20) * 20);
+    return `<div><h3>نسبة الطلبة في كل مستوى</h3>${same ? legend(tone) : ''}${columns({ max: top, unit: '%', label: 'نسبة الطلبة في كل مستوى، والأعداد تحت الرسم', groups: A.levels.map((l, i) => ({ name: l.name, bars: s.map(x => ({ v: x[0].levels[i].p, c: x[1], name: `${l.name}، ${x[2]} (العدد ${x[0].levels[i].n} من ${x[0].n})` })) })) })}<p class="small muted">${A.levels.map(l => `${esc(l.name)}: ${l.n} (من ${f(l.min)} فأكثر)`).join('، ')}.</p></div>
+    <div><h3>معامل الصعوبة لكل سؤال${B ? ' في ورقة ما بعد المبادرة' : ''}</h3><p class="small muted">نسبة متوسط السؤال إلى درجته. كلما زاد المعامل كان السؤال أسهل: أقل من 0.5 صعب جدًا، وأقل من 0.65 صعب، وأكثر من 0.9 سهل جدًا.</p><div class="items">${A.items.map(q => { const h = Analysis.HARD(q.d); return `<div class="item"><span>${esc(q.q)}</span><div class="trk" data-tip="${esc(`${q.q}: المتوسط ${f(q.mean)} من ${f(q.max)}\nنجح ${q.pass} من ${q.n}`)}"><i class="c-b" style="width:${q.d * 100}%;border-radius:4px 0 0 4px"></i></div><b>${f(q.d)}</b><em class="chip ${h[1]}">${h[0]}</em></div>`; }).join('')}</div></div>`; };
+  const rates = a => `${legend(tone)}<div class="hb">${a.map(q => rate(q.t, q.b, q.a)).join('')}</div>`;
   const inter = r => `<h3>اتجاه الآراء في كل محور</h3>${legend([['c-b', 'إيجابي'], ['c-n', 'محايد'], ['c-r', 'سلبي']])}<div class="hb">${r.rows.map(q => line(q.text, `${f(q.c[0] / q.total * 100, 0)}% إيجابي`, seg(q.c, ['إيجابي', 'محايد', 'سلبي'], ['c-b', 'c-n', 'c-r'], q.total))).join('')}</div>`;
   const surv = r => { const cl = ['c-b', 'c-bl', 'c-n', 'c-o', 'c-r']; return `<h3>توزيع الإجابات على كل عبارة</h3>${legend(cl.map((c, i) => [c, Analysis.OPT[i]]))}<div class="hb">${r.rows.map(q => line(q.text, `${f(q.mean)} من 5`, seg(q.c, Analysis.OPT, cl, q.total))).join('')}</div>`; };
   const count = a => { const m = Math.max(...a.map(x => x[1])); return `<div class="hb">${a.map(([t, n]) => line(t, n, one(n, m, 'c-b', t))).join('')}</div>`; };
-  return { means, levels, pairs, forest, obs, inter, surv, count };
+  return { means, levels, pairs, forest, exam, grades, mastery, rates, obs, inter, surv, count };
 })();
 
 // أمثلة توضيحية ببيانات مصطنعة، تظهر بوسم «مثال» ويمكن حذفها كلها بضغطة
@@ -408,6 +492,9 @@ const EXAMPLES = (() => {
       measures: [{ type: 'test', title: 'اختبار وحدة الكسور', design: 'control', max: '20',
         rows: z([9, 11, 8, 12, 10, 14, 7, 13, 11, 9, 15, 10, 12, 8, 13, 11, 6, 14, 10, 12, 9, 16, 11, 10], [14, 15, 12, 17, 13, 18, 12, 16, 16, 13, 18, 14, 15, 13, 17, 14, 9, 17, 15, 16, 12, 19, 13, 15]),
         ctrl: z([10, 12, 8, 11, 9, 13, 7, 14, 11, 10, 15, 9, 12, 10, 13, 8, 11, 12, 6, 14, 10, 11, 16, 9], [12, 13, 9, 13, 10, 15, 9, 14, 12, 12, 16, 11, 12, 12, 15, 9, 13, 13, 8, 15, 10, 13, 17, 11]) }] },
+    { ...base, id: 'demo-science', title: 'مختبري الصغير', specialty: 'العلوم', owner: 'معلمات العلوم', period: 'الفصل الأول', target: 'الصف الثامن', count: '56', summary: 'تجربة عملية قصيرة كل أسبوع تنفذها الطالبات وتوثقها.', goals: 'زيادة عدد الحاصلات على تقدير أ ورفع نسبة الإتقان.',
+      measures: [{ type: 'grades', title: 'تقديرات العلوم', cut: '1', rows: [[8, 15], [12, 16], [18, 15], [12, 8], [6, 2]].map(([before, after]) => ({ before, after })) },
+        { type: 'mastery', title: 'نسبة الإتقان حسب الصف', rows: [{ text: 'الصف 8/1', before: '39', after: '57' }, { text: 'الصف 8/2', before: '32', after: '54' }] }] },
     { ...base, id: 'demo-arabic', title: 'عشر دقائق قراءة', specialty: 'اللغة العربية', owner: 'معلمات اللغة العربية', period: 'الفصل الأول', target: 'الصف السادس', count: '18', summary: 'قراءة جهرية يومية قصيرة في بداية الحصة مع تغذية راجعة فورية.', goals: 'تحسين الطلاقة والفهم القرائي.',
       measures: [{ type: 'test', title: 'اختبار الفهم القرائي', design: 'prepost', max: '15', rows: z([7, 9, 6, 10, 8, 11, 5, 9, 12, 7, 8, 10, 6, 9, 13, 8, 7, 10], [9, 10, 9, 12, 8, 12, 8, 11, 13, 9, 8, 12, 9, 10, 13, 11, 9, 11]) },
         { type: 'observation', title: 'بطاقة ملاحظة القراءة الجهرية', scale: '5', n: '18', rows: [{ text: 'سلامة النطق', before: '2.8', after: '3.9' }, { text: 'الطلاقة وعدم التقطع', before: '2.3', after: '3.8' }, { text: 'مراعاة علامات الترقيم', before: '2.5', after: '3.1' }, { text: 'المبادرة إلى القراءة', before: '3', after: '4.2' }] }] },
@@ -418,6 +505,7 @@ const EXAMPLES = (() => {
 })();
 
 // قراءة ملفات xlsx و csv محليًا في المتصفح دون مكتبات
+const Analysis_ = () => typeof Analysis !== 'undefined' ? Analysis : require('./analysis.js');
 const Importer = (() => {
   function delimited(text) {
     text = text.replace(/^\ufeff/, '');
@@ -452,13 +540,13 @@ const Importer = (() => {
       return new DOMParser().parseFromString(txt, 'text/xml');
     };
   }
-  async function xlsx(buf) {
+  const text = n => [...n.getElementsByTagNameNS('*', 't')].filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+  async function xlsx(buf, every) {
     const get = await unzip(buf), all = (n, t) => n ? [...n.getElementsByTagNameNS('*', t)] : [];
-    const wb = await get('xl/workbook.xml'), rel = await get('xl/_rels/workbook.xml.rels'), sh = all(wb, 'sheet')[0];
+    const wb = await get('xl/workbook.xml'), rel = await get('xl/_rels/workbook.xml.rels'), shared = all(await get('xl/sharedStrings.xml'), 'si').map(n => text(n)), sheets = all(wb, 'sheet').filter(s => !/hidden/i.test(s.getAttribute('state') || ''));
+    const one = async sh => {
     const rid = sh && [...sh.attributes].find(a => a.localName === 'id' && a.prefix)?.value;
     const target = all(rel, 'Relationship').find(x => x.getAttribute('Id') === rid)?.getAttribute('Target') || 'worksheets/sheet1.xml';
-    const text = n => all(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
-    const shared = all(await get('xl/sharedStrings.xml'), 'si').map(text);
     const doc = await get(target.startsWith('/') ? target.slice(1) : 'xl/' + target);
     return all(doc, 'row').map(row => {
       const out = [];
@@ -469,18 +557,21 @@ const Importer = (() => {
       });
       return Array.from(out, x => x ?? '');
     }).filter(r => r.some(x => String(x).trim()));
+    };
+    if (!every) return one(sheets[0]);
+    const out = []; for (const s of sheets) out.push({ name: s.getAttribute('name') || '', rows: await one(s) }); return out.filter(s => s.rows.length);
   }
   // يتعرف على أعمدة: الاسم، القبلي، البعدي، المجموعة
   function map(rows, postOnly) {
     const find = (r, re) => r.findIndex(c => re.test(String(c)));
-    const h = rows.slice(0, 15).findIndex(r => r.some(c => /قبل|بعد|\bpre|\bpost/i.test(c)) && r.every(c => Analysis.num(c) == null));
+    const h = rows.slice(0, 15).findIndex(r => r.some(c => /قبل|بعد|\bpre|\bpost/i.test(c)) && r.every(c => num(c) == null));
     let body = rows, name, pre, post, group = -1;
     if (h >= 0) { const r = rows[h]; body = rows.slice(h + 1); name = find(r, /اسم|طالب|name|student/i); pre = find(r, /قبل|\bpre/i); post = find(r, /بعد|\bpost/i); group = find(r, /مجموع|group/i); }
     else {
       const w = Math.max(0, ...rows.map(r => r.length)), nums = [];
       name = -1;
       for (let k = 0; k < w; k++) {
-        const v = rows.map(r => String(r[k] ?? '').trim()).filter(Boolean), n = v.map(Analysis.num);
+        const v = rows.map(r => String(r[k] ?? '').trim()).filter(Boolean), n = v.map(num);
         if (!v.length) continue;
         if (n.filter(x => x != null).length < v.length / 2) { if (name < 0) name = k; }
         else nums.push({ k, serial: v.length > 2 && n.every((x, i) => x === n[0] + i) && n[0] === 1 });
@@ -499,13 +590,87 @@ const Importer = (() => {
   // Excel العربي قد يحفظ csv بترميز windows-1256
   const decode = b => { try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('windows-1256').decode(b); } };
   const read = async file => /\.xlsx$/i.test(file.name) ? xlsx(await file.arrayBuffer()) : delimited(decode(await file.arrayBuffer()));
-  return { delimited, read, map };
+  const readSheets = async file => /\.xlsx$/i.test(file.name) ? xlsx(await file.arrayBuffer(), true) : [{ name: file.name, rows: delimited(decode(await file.arrayBuffer())) }];
+
+  /* ملف «تحليل الورقة الامتحانية»: صف للأسئلة (س1، س2…)، ثم صف الدرجة العليا، ثم الطلبة */
+  function paper(sheets) {
+    const isQ = c => /^\s*(س|السؤال|سؤال|Q)\s*[\d٠-٩]+/i.test(String(c));
+    for (const { rows } of sheets) {
+      const h = rows.slice(0, 15).findIndex(r => r.filter(isQ).length >= 2);
+      if (h < 0) continue;
+      const m = rows.slice(h + 1, h + 4).findIndex(r => /(درجة|الدرجات).*(عليا|عظمى|كاملة|نهائية|سؤال)|^\s*max/i.test(r.slice(0, 3).join(' ')));
+      if (m < 0) continue;
+      const top = rows[h + 1 + m], q = rows[h].map((c, k) => ({ k, q: String(c).trim(), max: num(top[k]) })).filter(x => isQ(x.q) && x.max > 0);
+      if (!q.length) continue;
+      const nk = Math.max(0, rows[h].findIndex(c => /اسم|طالب|name/i.test(String(c))));
+      const st = rows.slice(h + 2 + m).map(r => ({ name: String(r[nk] ?? '').trim(), s: q.map(x => String(r[x.k] ?? '').trim()) })).filter(r => r.s.some(Boolean));
+      if (!st.length) return { empty: true };
+      let levels = [];
+      for (const s of sheets) { // جدول المستويات: عمود الحد الأدنى يليه اسم المستوى
+        const l = s.rows.findIndex(r => r.some((c, k) => /^المستويات$/.test(String(c).trim()) && /^المستوى$/.test(String(r[k + 1] ?? '').trim())));
+        if (l < 0) continue;
+        const k = s.rows[l].findIndex(c => /^المستويات$/.test(String(c).trim()));
+        for (const r of s.rows.slice(l + 1)) { const min = num(r[k]), name = String(r[k + 1] ?? '').trim(); if (min == null || !name) break; levels.push({ name, min: String(min) }); }
+        break;
+      }
+      return { items: q.map(x => ({ q: x.q, max: String(x.max) })), levels, rows: st };
+    }
+    return null;
+  }
+
+  /* ملفات التقديرات ونسب الإتقان: تخمين الأعمدة ثم الحساب بعد اعتماد المستخدم */
+  const { num, BANDS } = Analysis_();
+  const cell = (r, k) => k >= 0 ? String(r[k] ?? '').trim() : '';
+  const letter = s => { const c = s.replace(/[\s+\-ـ.]/g, ''); return { 'أ': 0, 'ا': 0, A: 0, 'ب': 1, B: 1, 'ج': 2, C: 2, 'د': 3, D: 3, 'ه': 4, E: 4, F: 4 }[c.toUpperCase()] ?? -1; };
+  const isVal = s => num(s) != null || letter(s) >= 0;
+  function guess(rows, type) {
+    const w = Math.max(0, ...rows.map(r => r.length)), start = Math.max(0, rows.findIndex(r => r.filter(c => String(c).trim()).length > 1 && r.some(c => isVal(String(c).trim()))));
+    const body = rows.slice(start), head = start ? rows[start - 1] : [], cols = Array.from({ length: w }, (_, k) => {
+      const v = body.map(r => cell(r, k)).filter(Boolean), n = v.map(num), label = cell(head, k);
+      return { k, label: label || `العمود ${k + 1}`, val: v.length > 0 && v.filter(isVal).length >= v.length * 0.6, serial: v.length > 1 && n.every((x, i) => x === n[0] + i) && (n[0] === 1 && /^(م|#|ت|رقم.*|)$/.test(label)), empty: !v.length };
+    });
+    const vals = cols.filter(c => c.val && !c.serial), at = re => vals.find(c => re.test(c.label))?.k ?? -1;
+    let before = at(/قبل|سابق|الأول|الاول|before|\bpre/i), after = at(/بعد|حالي|الثاني|نهائي|after|\bpost/i);
+    if (after < 0) after = [...vals].reverse().find(c => c.k !== before && /نسب|[إا]تقان|تقدير|مجموع|درج/.test(c.label))?.k ?? [...vals].reverse().find(c => c.k !== before)?.k ?? -1;
+    if (after < 0) { after = before; before = -1; }
+    const texts = cols.filter(c => !c.val && !c.empty), text = (texts.find(c => /صف|شعب|مهار|وحد|ماد|كفا|معيار/.test(c.label)) || (type === 'mastery' && texts[0]) || {}).k ?? -1;
+    const used = [before, after].filter(k => k >= 0), sample = body.flatMap(r => used.map(k => cell(r, k))).filter(Boolean), nums = sample.map(num).filter(x => x != null), top = Math.max(0, ...nums);
+    const pctLike = sample.some(s => /[%٪]$/.test(s)) || (nums.length > 0 && top <= 1) || used.some(k => /نسب|[إا]تقان|%|٪/.test(cols[k].label));
+    return { start, cols: cols.filter(c => !c.empty), text, before, after, kind: type === 'grades' ? 'grades' : pctLike ? 'pct' : 'scores', max: String([10, 15, 20, 25, 30, 40, 50, 60, 100].find(x => x >= top) || Math.ceil(top)), cut: '80' };
+  }
+  function tabulate(rows, o) {
+    const total = /^\s*(ال)?(مجموع|[إا]جمالي|متوسط|معدل|نسبة العامة)/, body = rows.slice(o.start).filter(r => !r.some(c => total.test(String(c)) && !isVal(String(c).trim()))), max = num(o.max), out = { skipped: 0, used: 0, rows: [] };
+    const get = (r, k) => { const s = cell(r, k); if (!s) return null; const l = letter(s), n = num(s); if (l >= 0) return { l }; if (n == null || !(max > 0) || n < 0 || n > max) { out.skipped++; return null; } return { l: BANDS.findIndex(b => n / max * 100 >= b[1]), p: n / max * 100 }; };
+    if (o.kind === 'grades') {
+      const c = { before: [0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0] };
+      for (const r of body) { let any = false; for (const k of ['before', 'after']) { const g = get(r, o[k]); if (g) { c[k][g.l]++; any = true; } } if (any) out.used++; }
+      out.rows = BANDS.map((b, i) => ({ text: b[0], before: o.before >= 0 ? String(c.before[i]) : '', after: o.after >= 0 ? String(c.after[i]) : '' }));
+    } else if (o.kind === 'pct') {
+      const raw = body.flatMap(r => [cell(r, o.before), cell(r, o.after)]).filter(Boolean), frac = raw.length > 0 && raw.every(s => !/[%٪]$/.test(s) && !(num(s) > 1)) && raw.some(s => num(s) > 0);
+      const one = s => { if (!s) return ''; const n = num(s); if (n == null || n < 0 || n > 100) { out.skipped++; return ''; } return String(+(frac ? n * 100 : n).toFixed(2)); };
+      for (const r of body) { const q = { text: cell(r, o.text), before: one(cell(r, o.before)), after: one(cell(r, o.after)) }; if (q.before || q.after) { out.rows.push(q); out.used++; } }
+    } else {
+      const g = new Map(), cut = num(o.cut);
+      for (const r of body) {
+        const name = cell(r, o.text) || 'جميع الطلبة'; let any = false;
+        for (const k of ['before', 'after']) { const v = get(r, o[k]); if (!v) continue; if (!g.has(name)) g.set(name, { before: [0, 0], after: [0, 0] }); const t = g.get(name)[k]; t[1]++; any = true; if ((v.p ?? BANDS[v.l][1]) >= cut) t[0]++; }
+        if (any) out.used++;
+      }
+      const p = t => t[1] ? String(+(t[0] / t[1] * 100).toFixed(2)) : '';
+      out.rows = [...g].map(([text, t]) => ({ text, before: p(t.before), after: p(t.after) }));
+    }
+    return out;
+  }
+  return { delimited, read, readSheets, paper, map, guess, tabulate };
 })();
 if (typeof module !== 'undefined') module.exports = Importer;
 
 const { f, num } = Analysis, $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const SPECS = ['التربية الإسلامية', 'اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الدراسات الاجتماعية', 'تقنية المعلومات', 'الفنون التشكيلية', 'الرياضة المدرسية', 'المهارات الموسيقية', 'المهارات الحياتية', 'التوجيه المهني', 'الإرشاد الاجتماعي والنفسي', 'مصادر التعلم', 'صعوبات التعلم', 'الإدارة المدرسية'];
 const TYPES = {
+  exam: ['تحليل الورقة الامتحانية', 'رفع ملف Excel فيه درجات الطلبة في كل سؤال'],
+  grades: ['تقديرات المادة', 'عدد الحاصلين على تقدير أ وبقية التقديرات'],
+  mastery: ['نسبة الإتقان', 'نسبة كل صف أو مهارة، مع رفع ملف Excel'],
   test: ['الاختبارات', 'درجات قبلية وبعدية، مع مجموعة ضابطة أو بدونها'],
   observation: ['الملاحظة', 'بطاقة معايير تُقدَّر قبل المبادرة وبعدها'],
   interview: ['المقابلة', 'آراء مصنفة في محاور: إيجابي ومحايد وسلبي'],
@@ -516,24 +681,30 @@ const FIELDS = ['id', 'title', 'specialty', 'owner', 'period', 'target', 'count'
 
 /* ---------- البيانات ---------- */
 const str = (v, n = 5000) => String(v ?? '').slice(0, n);
-const blankRow = t => t === 'survey' ? { text: '', c: ['', '', '', '', ''] } : t === 'interview' ? { text: '', pos: '', neu: '', neg: '' } : t === 'observation' ? { text: '', before: '', after: '' } : { name: '', pre: '', post: '' };
+const blankRow = t => t === 'survey' ? { text: '', c: ['', '', '', '', ''] } : t === 'interview' ? { text: '', pos: '', neu: '', neg: '' } : t === 'observation' || t === 'mastery' || t === 'grades' ? { text: '', before: '', after: '' } : { name: '', pre: '', post: '' };
 const blanks = (t, n) => Array.from({ length: n }, () => blankRow(t));
-const newMeasure = type => ({ type, title: '', ...(type === 'test' ? { design: 'control', max: '20', rows: blanks('test', 10), ctrl: blanks('test', 10) } : { n: '', scale: '5', quotes: '', rows: blanks(type, 4) }) });
+const levelRows = a => Analysis.BANDS.map((b, i) => ({ text: b[0], before: a?.[i]?.before ?? '', after: a?.[i]?.after ?? '' }));
+const newMeasure = type => type === 'exam' ? { type, title: '', cut: '80', before: null, after: null, rows: [] } : type === 'grades' ? { type, title: '', cut: '1', rows: levelRows() } : ({ type, title: '', ...(type === 'test' ? { design: 'control', max: '20', rows: blanks('test', 10), ctrl: blanks('test', 10) } : { n: '', scale: '5', quotes: '', rows: blanks(type, 4) }) });
+function paperSet(p) {
+  if (!p || !Array.isArray(p.items) || !Array.isArray(p.rows)) return null;
+  return { file: str(p.file, 200), items: p.items.slice(0, 200).map(q => ({ q: str(q?.q, 60), max: str(q?.max, 20) })), levels: (Array.isArray(p.levels) ? p.levels : []).slice(0, 12).map(l => ({ name: str(l?.name, 40), min: str(l?.min, 20) })), rows: p.rows.slice(0, 2000).map(r => ({ name: str(r?.name, 200), s: (Array.isArray(r?.s) ? r.s : []).slice(0, 200).map(v => str(v, 20)) })) };
+}
 function normalize(o) {
   if (!o || typeof o !== 'object') return null;
   const r = Object.fromEntries(FIELDS.map(k => [k, str(o[k])]));
   r.id ||= newId(); r.demo = !!o.demo; r.rev = Number(o.rev) || 0; r.updatedAt = Number(o.updatedAt) || 0;
   const row = (t, q) => { const b = blankRow(t); for (const k in b) b[k] = k === 'c' ? [0, 1, 2, 3, 4].map(i => str(q?.c?.[i], 20)) : str(q?.[k], 500); return b; };
   r.measures = (Array.isArray(o.measures) ? o.measures : []).filter(m => m && Object.hasOwn(TYPES, m.type)).map(m => {
+    if (m.type === 'exam') return { type: 'exam', title: str(m.title, 300), rows: [], cut: ['90', '80', '65', '50'].includes(String(m.cut)) ? String(m.cut) : '80', before: paperSet(m.before), after: paperSet(m.after) };
     const list = a => (Array.isArray(a) ? a : []).slice(0, 2000).map(q => row(m.type, q));
-    return { type: m.type, title: str(m.title, 300), rows: list(m.rows), ...(m.type === 'test' ? { design: Object.hasOwn(DESIGNS, m.design) ? m.design : 'prepost', max: str(m.max, 20), ctrl: list(m.ctrl) } : { n: str(m.n, 20), scale: ['3', '4', '5'].includes(String(m.scale)) ? String(m.scale) : '5', quotes: str(m.quotes) }) };
+    return { type: m.type, title: str(m.title, 300), rows: m.type === 'grades' ? levelRows(list(m.rows)) : list(m.rows), ...(m.type === 'grades' ? { cut: ['0', '1', '2', '3'].includes(String(m.cut)) ? String(m.cut) : '1' } : m.type === 'test' ? { design: Object.hasOwn(DESIGNS, m.design) ? m.design : 'prepost', max: str(m.max, 20), ctrl: list(m.ctrl) } : { n: str(m.n, 20), scale: ['3', '4', '5'].includes(String(m.scale)) ? String(m.scale) : '5', quotes: str(m.quotes) }) };
   });
   return r;
 }
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 class Conflict extends Error {}
 // نسخة للإرسال أو النشر: بلا أسماء طلبة
-const nameless = i => ({ ...i, measures: i.measures.map(m => m.type === 'test' ? { ...m, rows: m.rows.map(r => ({ ...r, name: '' })), ctrl: m.ctrl.map(r => ({ ...r, name: '' })) } : m) });
+const nameless = i => ({ ...i, measures: i.measures.map(m => m.type === 'test' ? { ...m, rows: m.rows.map(r => ({ ...r, name: '' })), ctrl: m.ctrl.map(r => ({ ...r, name: '' })) } : m.type === 'exam' ? { ...m, ...Object.fromEntries(['before', 'after'].map(k => [k, m[k] && { ...m[k], file: '', rows: m[k].rows.map(r => ({ ...r, name: '' })) }])) } : m) });
 const UPLOAD = 'https://github.com/am940022-del/afifa-initiatives/upload/main/docs';
 const GONE = 'afifa-impact-deleted', readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 const KEY = 'afifa-impact-v1', CODE = 'afifa-impact-code';
@@ -604,7 +775,7 @@ async function guard(fn) {
 
 /* ---------- أدوات العرض ---------- */
 let toastT; const toast = (m, ms = 3500) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); };
-const chip = rs => { const v = new Set(rs.map(x => x.r.verdict)), k = v.size > 1 ? 'mix' : [...v][0]; return `<span class="chip ${k === 'mix' ? 'none' : k}">${{ pos: '▲ نتيجة إيجابية', neg: '▼ نتيجة سلبية', none: '● نتيجة غير حاسمة', mix: '● نتائج متباينة' }[k]}</span>`; };
+const chip = rs => { const v = new Set(rs.map(x => x.r.verdict)), k = v.size > 1 ? 'mix' : [...v][0]; return `<span class="chip ${k === 'mix' ? 'none' : k}">${{ pos: '▲ نتيجة إيجابية', neg: '▼ نتيجة سلبية', none: '● نتيجة غير حاسمة', info: '● شاهد بلا مقارنة', mix: '● نتائج متباينة' }[k]}</span>`; };
 const demoChip = i => i.demo ? '<span class="chip demo">مثال ببيانات مصطنعة</span>' : '';
 const results = i => i.measures.map(m => ({ m, r: Analysis.run(m) }));
 const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
@@ -615,12 +786,14 @@ function home() {
   if (!n) return `<div class="stack-l"><section class="stack"><h1>كل مبادرة لها أثر. هنا نقيسه.</h1><p>يسجل كل تخصص مبادرته ونبذة عنها وطريقة قياس أثرها. تحلل المنصة البيانات وترسمها وتكتب صياغة الأثر.</p><div class="row"><a class="btn pri" href="#/new">أضف أول مبادرة</a><button class="btn" data-act="examples">استعرض بأمثلة</button><a class="btn quiet" href="#/guide">كيف نقيس الأثر؟</a></div><p class="small muted">الأمثلة ببيانات مصطنعة، ويمكن حذفها في أي وقت.</p></section></div>`;
   const rs = all.map(i => ({ i, rs: results(i).filter(x => x.r.ok) })), measured = rs.filter(x => x.rs.length).length;
   const tests = rs.flatMap(({ i, rs }) => rs.filter(x => x.r.type === 'test').map(({ m, r }) => ({ id: i.id, title: i.title, sub: i.specialty + (m.title ? `، ${m.title}` : '') + (i.demo ? ' (مثال)' : ''), r }))).sort((a, b) => b.r.main.d - a.r.main.d);
+  const rates = rs.flatMap(({ i, rs }) => rs.flatMap(({ m, r }) => { const t = i.title + (i.demo ? ' (مثال)' : ''); return r.type === 'grades' ? [{ t: `${t}: الحاصلون على تقدير أ`, b: r.before?.p[0], a: r.after.p[0] }] : r.type === 'exam' ? [{ t: `${t}: الحاصلون على تقدير أ`, b: r.before?.top.p, a: r.after.top.p }, { t: `${t}: نسبة الإتقان`, b: r.before?.mastery.p, a: r.after.mastery.p }] : r.type === 'mastery' ? [{ t: `${t}: نسبة الإتقان`, b: r.before, a: r.after }] : []; }));
   const by = {}, tools = {}; all.forEach(i => { by[i.specialty] = (by[i.specialty] || 0) + 1; i.measures.forEach(m => tools[TYPES[m.type][0]] = (tools[TYPES[m.type][0]] || 0) + 1); });
   const ent = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
   return `<div class="stack-l"><section><h1>أثر مبادرات المدرسة</h1><div class="facts"><div><b>${n}</b><span>المبادرات المسجلة</span></div><div><b>${ent(by).length}</b><span>التخصصات المشاركة</span></div><div><b>${measured}</b><span>المبادرات المقيسة</span></div><div><b>${f(Stats.sum(all.map(i => num(i.count) || 0)))}</b><span>مجموع المستفيدين</span></div></div>
   ${all.some(i => i.demo) ? '<div class="row noprint" style="margin-top:16px"><span class="chip demo">تشمل الأرقام أمثلة مصطنعة</span><button class="btn quiet" data-act="clear-demo">احذف الأمثلة</button></div>' : ''}</section>
+  ${rates.length ? `<section class="card"><h2>تقدير أ ونسبة الإتقان</h2>${Charts.rates(rates)}</section>` : ''}
   ${tests.length ? `<section class="card stack"><h2>حجم الأثر في المبادرات المقيسة بالاختبارات</h2>${Charts.forest(tests)}</section>` : ''}
-  <div class="two"><section class="card"><h2>المبادرات في كل تخصص</h2>${Charts.count(ent(by))}</section>${ent(tools).length ? `<section class="card"><h2>أدوات القياس المستخدمة</h2>${Charts.count(ent(tools))}</section>` : ''}</div>
+  <div class="two"><section class="card"><h2>المبادرات في كل تخصص</h2>${Charts.count(ent(by))}</section>${ent(tools).length ? `<section class="card"><h2>الشواهد المستخدمة</h2>${Charts.count(ent(tools))}</section>` : ''}</div>
   <section class="card"><div class="row sp"><h2>أحدث المبادرات</h2><a href="#/all">عرض الكل</a></div>${list([...all].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5))}</section></div>`;
 }
 const list = a => `<ul class="list">${a.map(i => { const rs = results(i).filter(x => x.r.ok); return `<li class="ini"><div><a href="#/i/${encodeURIComponent(i.id)}">${esc(i.title)}</a><div class="small muted">${[i.specialty, i.target, i.period].filter(Boolean).map(esc).join('، ')}</div>${rs.length ? `<div class="small">${rs.map(x => `${TYPES[x.m.type][0]}: ${esc(x.r.headline)}`).join('<br>')}</div>` : ''}</div><div class="side">${demoChip(i)}${rs.length ? chip(rs) : '<span class="chip none">لم يُقَس بعد</span>'}</div></li>`; }).join('')}</ul>`;
@@ -649,7 +822,17 @@ function analysisView(m, r, full) {
     body = `<div class="key">${key.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="two"><div>${Charts.means(r)}</div><div>${Charts.levels(r)}</div></div>${Charts.pairs(r)}
     <details><summary>جدول التفاصيل الإحصائية</summary><div class="stack"><div class="scroll"><table><thead><tr><th>القياس</th><th>العدد</th><th>المتوسط</th><th>الانحراف المعياري</th><th>الأدنى</th><th>الأعلى</th></tr></thead><tbody>${E.pre ? fr('التجريبية: قبلي', E.pre) : ''}${fr('التجريبية: بعدي', E.post)}${C ? (C.pre ? fr('الضابطة: قبلي', C.pre) : '') + fr('الضابطة: بعدي', C.post) : ''}</tbody></table></div>
     <div class="scroll"><table><thead><tr><th>الاختبار الإحصائي</th><th>الفرق</th><th>فترة الثقة 95%</th><th>ت</th><th>درجات الحرية</th><th>الدلالة</th><th>d</th><th>مربع إيتا</th></tr></thead><tbody>${wr({ ancova: 'التباين المصاحب (ANCOVA)', welch: 'ت لعينتين مستقلتين (Welch)', paired: 'ت لعينتين مرتبطتين' }[q.kind], q)}${C ? wr('تغيّر التجريبية (ت مرتبطة)', E.within) + wr('تغيّر الضابطة (ت مرتبطة)', C.within) + wr('تكافؤ القبلي بين المجموعتين', r.baseline) : ''}</tbody></table></div>${q.kind === 'ancova' ? `<p class="small muted">المتوسطان البعديان المعدلان: التجريبية ${f(q.adj1)}، الضابطة ${f(q.adj2)}. قيمة ف = ${f(q.F)}.</p>` : ''}</div></details>`;
-  } else body = { observation: Charts.obs, interview: Charts.inter, survey: Charts.surv }[r.type](r) + (r.type === 'interview' && m.quotes ? `<div><h3>من أقوال المشاركين</h3><p class="pre">${esc(m.quotes)}</p></div>` : '');
+  } else if (r.type === 'exam') {
+    const A = r.after, B = r.before, k = (v, t, was) => `<div><b>${v}</b><span>${t}${B ? `، وكان ${was}` : ''}</span></div>`;
+    body = `<div class="key">${k(`${f(A.meanP, 1)}%`, `متوسط الدرجات (${f(A.mean)} من ${f(A.total)})`, f(B?.meanP, 1) + '%')}${k(A.top.n, `حصلوا على تقدير أ من ${A.n} (90% فأكثر)`, `${B?.top.n} من ${B?.n}`)}${k(`${f(A.mastery.p, 1)}%`, `نسبة الإتقان (${r.cut}% فأكثر، العدد ${A.mastery.n})`, f(B?.mastery.p, 1) + '%')}${k(`${f(A.pass.p, 1)}%`, `نسبة النجاح (50% فأكثر، العدد ${A.pass.n})`, f(B?.pass.p, 1) + '%')}</div>${Charts.exam(r)}
+    ${r.hard.length ? `<div><h3>أولويات المعالجة</h3><ul class="notes">${r.hard.map(q => `<li>${esc(q.q)}: نجح فيه ${q.pass} من ${q.n}، ومتوسطه ${f(q.mean)} من ${f(q.max)}.</li>`).join('')}</ul></div>` : ''}
+    <details><summary>إحصاءات كل سؤال</summary><div class="scroll"><table><thead><tr><th>السؤال</th><th>الدرجة</th><th>المتوسط</th><th>الوسيط</th><th>الناجحون</th><th>نسبة النجاح</th><th>الدرجة النهائية</th><th>صفر</th><th>معامل الصعوبة</th></tr></thead><tbody>${A.items.map(q => `<tr><th>${esc(q.q)}</th><td>${f(q.max)}</td><td>${f(q.mean)}</td><td>${f(q.median)}</td><td>${q.pass}</td><td>${f(q.passP, 1)}%</td><td>${q.full}</td><td>${q.zero}</td><td>${f(q.d)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">للورقة كاملة: الوسيط ${f(A.median)}، الانحراف المعياري ${f(A.sd)}، أعلى درجة ${f(A.hi)}، أقل درجة ${f(A.lo)}.</p></details>
+    ${full ? '' : `<details><summary>نتائج الطلبة (تظهر في صفحة التعديل فقط)</summary><div class="scroll"><table><thead><tr><th>الاسم</th><th>المجموع</th><th>النسبة</th><th>المستوى</th></tr></thead><tbody>${[...A.students].sort((x, y) => x.sum - y.sum).map(s => `<tr><th>${esc(s.name || 'بلا اسم')}</th><td>${f(s.sum)}</td><td>${f(s.p, 1)}%</td><td>${esc(s.level)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">مرتبون من الأقل درجة، لتحديد من يحتاج إلى دعم.</p></details>`}`;
+  } else if (r.type === 'grades') {
+    const B = r.before, A = r.after, was = x => B ? `، وكان ${x}` : '';
+    body = `<div class="key"><div><b>${A.c[0]}</b><span>عدد الحاصلين على أ من ${A.n}${was(`${B?.c[0]} من ${B?.n}`)}</span></div><div><b>${f(A.p[0], 1)}%</b><span>نسبة تقدير أ${was(f(B?.p[0], 1) + '%')}</span></div><div><b>${f(A.mastery, 1)}%</b><span>نسبة الإتقان (${Analysis.CUTS[r.cut]})${was(f(B?.mastery, 1) + '%')}</span></div></div>${Charts.grades(r)}
+    <div class="scroll"><table><thead><tr><th>التقدير</th>${B ? '<th>العدد قبل</th>' : ''}<th>العدد ${B ? 'بعد' : ''}</th>${B ? '<th>النسبة قبل</th>' : ''}<th>النسبة ${B ? 'بعد' : ''}</th></tr></thead><tbody>${Analysis.BANDS.map((b, i) => `<tr><th>${b[0]} <span class="muted small">(${b[2]})</span></th>${B ? `<td>${B.c[i]}</td>` : ''}<td>${A.c[i]}</td>${B ? `<td>${f(B.p[i], 1)}%</td>` : ''}<td>${f(A.p[i], 1)}%</td></tr>`).join('')}</tbody></table></div>`;
+  } else body = { mastery: Charts.mastery, observation: Charts.obs, interview: Charts.inter, survey: Charts.surv }[r.type](r) + (r.type === 'interview' && m.quotes ? `<div><h3>من أقوال المشاركين</h3><p class="pre">${esc(m.quotes)}</p></div>` : '');
   return `<div class="stack"><div class="verdict ${r.verdict}">${esc(r.headline)}</div>${full ? '' : `<p>${esc(r.text)}</p>`}${body}${notes.length ? `<ul class="notes small">${notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${full ? '' : `<p class="small muted">${esc(r.limit)}</p>`}</div>`;
 }
 function report(i) {
@@ -657,14 +840,14 @@ function report(i) {
   return `<article class="stack-l"><header><div class="row">${demoChip(i)}</div><h1>${esc(i.title)}</h1><p class="muted">${[i.specialty, i.owner, i.target, i.count && `عدد المستفيدين: ${i.count}`, i.period].filter(Boolean).map(esc).join('، ')}</p>
   <div class="row noprint" style="margin-top:16px"><button class="btn pri" data-act="print">طباعة أو حفظ PDF</button><a class="btn" href="#/edit/${encodeURIComponent(i.id)}">تعديل</a><button class="btn del" data-act="delete" data-id="${esc(i.id)}">حذف</button></div>
   ${Store.mode === 'local' && !i.demo && !Store.isPublic(i) ? `<div class="live noprint stack" style="margin-top:16px;background:#fbf2dc"><p>هذه النسخة محفوظة في جهازك فقط. لتظهر للجميع، نزّل ملفها وأرسله إلى المشرف على المنصة.</p><button class="btn" data-act="send" data-id="${esc(i.id)}">تنزيل ملف المبادرة</button></div>` : ''}</header>
-  <section class="card stack">${sec('نبذة عن المبادرة', 'summary')}${sec('الأهداف', 'goals')}${sec('خطوات التنفيذ', 'steps')}${/^https?:\/\//i.test(i.link) ? `<p><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">الشواهد والصور</a></p>` : ''}</section>
+  ${['summary', 'goals', 'steps', 'link'].some(k => i[k]) ? `<section class="card stack">${sec('نبذة عن المبادرة', 'summary')}${sec('الأهداف', 'goals')}${sec('خطوات التنفيذ', 'steps')}${/^https?:\/\//i.test(i.link) ? `<p><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">الشواهد والصور</a></p>` : ''}</section>` : ''}
   ${text ? `<section class="card stack"><h2>الأثر</h2><p class="pre">${esc(text)}</p></section>` : ''}
-  ${results(i).map(({ m, r }) => `<section class="card stack"><div><h2>${esc(m.title || TYPES[m.type][0])}</h2><p class="small muted">${TYPES[m.type][0]}${m.type === 'test' ? '، ' + DESIGNS[m.design][0] : ''}</p></div>${analysisView(m, r, true)}</section>`).join('') || '<section class="card stack"><p>لم تُضف أداة قياس لهذه المبادرة بعد.</p></section>'}
+  ${results(i).map(({ m, r }) => `<section class="card stack"><div><h2>${esc(m.title || TYPES[m.type][0])}</h2><p class="small muted">${m.title ? TYPES[m.type][0] : ''}${m.type === 'test' ? (m.title ? '، ' : '') + DESIGNS[m.design][0] : ''}</p></div>${analysisView(m, r, true)}</section>`).join('') || '<section class="card stack"><p>لم تُضف شواهد لهذه المبادرة بعد.</p></section>'}
   ${i.next ? `<section class="card">${sec('التوصيات والخطوات القادمة', 'next')}</section>` : ''}</article>`;
 }
 
 /* ---------- محرر المبادرة ---------- */
-let draft = null, dirty = false, tab = {};
+let draft = null, dirty = false, tab = {}, picks = {};
 const inp = (path, v, x = '') => `<input data-p="${path}" value="${esc(v)}" ${x}>`;
 function gridView(m, k) {
   if (m.type === 'test') {
@@ -675,12 +858,25 @@ function gridView(m, k) {
     <div class="row"><label class="btn" tabindex="0">رفع ملف درجات<input type="file" accept=".xlsx,.csv" data-file="grades" data-k="${k}" hidden></label><button type="button" class="btn quiet" data-act="template">تنزيل قالب</button><button type="button" class="btn quiet" data-act="clear-rows" data-k="${k}">مسح الدرجات</button></div>
     <div class="grid"><table><thead><tr><th></th><th>الاسم (اختياري)</th>${po ? '' : '<th>القبلي</th>'}<th>البعدي</th></tr></thead><tbody>${m[key].map((r, i) => `<tr><td class="n">${i + 1}</td><td>${inp(`${k}.${key}.${i}.name`, r.name, `aria-label="اسم الطالب ${i + 1}"`)}</td>${po ? '' : c(r, i, 'pre', 'الدرجة القبلية')}${c(r, i, 'post', 'الدرجة البعدية')}</tr>`).join('')}</tbody></table></div><button type="button" class="btn quiet" data-act="add-rows" data-k="${k}" data-key="${key}" data-n="10">أضف 10 صفوف</button>`;
   }
-  const cols = { observation: [['before', 'قبل'], ['after', 'بعد']], interview: [['pos', 'إيجابي'], ['neu', 'محايد'], ['neg', 'سلبي']], survey: Analysis.OPT.map((t, i) => ['c.' + i, t]) }[m.type], first = { observation: 'المعيار', interview: 'المحور', survey: 'العبارة' }[m.type];
-  return `<p class="small muted">${{ observation: `اكتب متوسط تقدير الطلبة في كل معيار من 1 إلى ${m.scale}.`, interview: 'صنّف إجابات كل محور، ثم اكتب عدد الآراء في كل اتجاه.', survey: 'اكتب عدد من اختاروا كل إجابة.' }[m.type]}</p><div class="grid q"><table><thead><tr><th></th><th>${first}</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${m.rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${inp(`${k}.rows.${i}.text`, r.text, `aria-label="${first} ${i + 1}"`)}</td>${cols.map(([p, t]) => `<td>${inp(`${k}.rows.${i}.${p}`, p[1] === '.' ? r.c[p[2]] : r[p], `inputmode="decimal" aria-label="${t}، ${first} ${i + 1}"`)}</td>`).join('')}<td><button type="button" class="x" data-act="del-row" data-k="${k}" data-i="${i}" aria-label="حذف الصف ${i + 1}">×</button></td></tr>`).join('')}</tbody></table></div><button type="button" class="btn quiet" data-act="add-rows" data-k="${k}" data-key="rows" data-n="1">أضف صفًا</button>`;
+  if (m.type === 'exam') {
+    const one = (w, t, req) => { const p = m[w]; return `<div class="live stack"><h3>${t}</h3><p class="small">${p ? `${p.rows.length} من الطلبة، ${p.items.length} من الأسئلة${p.file ? ` (<bdi>${esc(p.file)}</bdi>)` : ''}` : req}</p><div class="row"><label class="btn ${w === 'after' && !p ? 'pri' : ''}" tabindex="0">${p ? 'استبدال الملف' : 'رفع ملف Excel'}<input type="file" accept=".xlsx,.xls" data-file="paper" data-w="${w}" data-k="${k}" hidden></label>${p ? `<button type="button" class="btn del" data-act="paper-del" data-w="${w}" data-k="${k}">إزالة</button>` : ''}</div></div>`; };
+    return `<p class="small muted">ارفع ملف «تحليل الورقة الامتحانية» كما هو. يقرأ الموقع ورقة درجات الطلاب وجدول المستويات، ويتجاهل الصفوف التي لم تُدخل درجاتها.</p><div class="two">${one('after', 'ورقة ما بعد المبادرة', 'مطلوبة. وإن كانت لديك ورقة واحدة فارفعها هنا.')}${one('before', 'ورقة ما قبل المبادرة', 'اختيارية، وتلزم لقياس التغير.')}</div>`;
+  }
+  const ex = m.type === 'grades' || m.type === 'mastery';
+  const cols = { grades: [['before', 'العدد قبل (اختياري)'], ['after', 'العدد بعد']], mastery: [['before', 'النسبة قبل (اختياري)'], ['after', 'النسبة بعد']], observation: [['before', 'قبل'], ['after', 'بعد']], interview: [['pos', 'إيجابي'], ['neu', 'محايد'], ['neg', 'سلبي']], survey: Analysis.OPT.map((t, i) => ['c.' + i, t]) }[m.type], first = { grades: 'التقدير', mastery: 'الصف أو المهارة', observation: 'المعيار', interview: 'المحور', survey: 'العبارة' }[m.type];
+  return `${ex ? `<div class="row"><label class="btn" tabindex="0">رفع ملف Excel<input type="file" accept=".xlsx,.xls,.csv" data-file="table" data-k="${k}" hidden></label><button type="button" class="btn quiet" data-act="template" data-v="${m.type}">تنزيل قالب</button></div>${picks[k] ? pickView(k) : ''}` : ''}<p class="small muted">${{ grades: 'اكتب عدد الطلبة في كل تقدير، أو ارفع ملف درجات الطلبة أو تقديراتهم لتُحسب الأعداد تلقائيًا.', mastery: 'اكتب النسبة من 0 إلى 100، أو ارفع ملفًا فيه النسب جاهزة أو درجات الطلبة.', observation: `اكتب متوسط تقدير الطلبة في كل معيار من 1 إلى ${m.scale}.`, interview: 'صنّف إجابات كل محور، ثم اكتب عدد الآراء في كل اتجاه.', survey: 'اكتب عدد من اختاروا كل إجابة.' }[m.type]}</p><div class="grid q"><table><thead><tr><th></th><th>${first}</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${m.rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${m.type === 'grades' ? `<b>${esc(r.text)}</b> <span class="muted small">${Analysis.BANDS[i][2]}</span>` : inp(`${k}.rows.${i}.text`, r.text, `aria-label="${first} ${i + 1}"`)}</td>${cols.map(([p, t]) => `<td>${inp(`${k}.rows.${i}.${p}`, p[1] === '.' ? r.c[p[2]] : r[p], `inputmode="decimal" aria-label="${t}، ${first} ${i + 1}"`)}</td>`).join('')}${m.type === 'grades' ? '' : `<td><button type="button" class="x" data-act="del-row" data-k="${k}" data-i="${i}" aria-label="حذف الصف ${i + 1}">×</button></td>`}</tr>`).join('')}</tbody></table></div>${m.type === 'grades' ? '' : `<button type="button" class="btn quiet" data-act="add-rows" data-k="${k}" data-key="rows" data-n="1">أضف صفًا</button>`}`;
 }
-const measureView = (m, k) => `<section class="card stack" data-m="${k}"><div class="row sp"><h2>${TYPES[m.type][0]}</h2><button type="button" class="btn del" data-act="del-measure" data-k="${k}">حذف الأداة</button></div>
-  <div class="form"><label class="fld"><span>عنوان الأداة</span>${inp(`${k}.title`, m.title, `placeholder="${{ test: 'مثال: اختبار وحدة الكسور', observation: 'مثال: بطاقة ملاحظة التعاون', interview: 'مثال: مقابلة أولياء الأمور', survey: 'مثال: استبانة الرضا' }[m.type]}"`)}</label>
-  ${m.type === 'test' ? `<label class="fld"><span>الدرجة العظمى</span>${inp(`${k}.max`, m.max, 'inputmode="decimal"')}</label>` : `<label class="fld"><span>عدد المشاركين</span>${inp(`${k}.n`, m.n, 'inputmode="numeric"')}</label>`}
+function pickView(k) {
+  const p = picks[k], o = p.o, rows = p.sheets[p.s].rows, r = Importer.tabulate(rows, o), sel = (key, t, opts) => `<label class="fld"><span>${t}</span><select data-pick="${key}" data-k="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(p[key] ?? o[key]) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const cols = o.cols.map(c => [c.k, c.label]), none = [[-1, 'لا يوجد']], g = o.kind === 'grades', shown = [...new Set([o.text, o.before, o.after])].filter(c => c >= 0), name = c => o.cols.find(x => x.k === c)?.label || '';
+  return `<div class="live stack" role="group" aria-label="أعمدة الملف"><h3>تأكد من أعمدة الملف</h3><div class="form">${p.sheets.length > 1 ? sel('s', 'ورقة العمل', p.sheets.map((s, i) => [i, s.name])) : ''}${g ? '' : sel('kind', 'محتوى الملف', [['pct', 'نسب إتقان جاهزة'], ['scores', 'درجات الطلبة أو تقديراتهم']]) + sel('text', 'عمود الصف أو المهارة', [...none, ...cols])}${sel('before', 'عمود ما قبل المبادرة', [...none, ...cols])}${sel('after', 'عمود ما بعد المبادرة', [...none, ...cols])}${o.kind === 'pct' ? '' : `<label class="fld"><span>الدرجة العظمى</span><input data-pick="max" data-k="${k}" value="${esc(o.max)}" inputmode="decimal"><small>تأكد منها، فهي مقدّرة من أعلى درجة في الملف.</small></label>`}${o.kind === 'scores' ? sel('cut', 'يُعد الطالب متقنًا إذا حصل على', [['90', '90% فأكثر (أ)'], ['80', '80% فأكثر (أ و ب)'], ['65', '65% فأكثر (أ إلى ج)'], ['50', '50% فأكثر (أ إلى د)']]) : ''}</div>
+  ${shown.length ? `<div class="scroll"><table><thead><tr>${shown.map(c => `<th>${esc(name(c))}</th>`).join('')}</tr></thead><tbody>${rows.slice(o.start, o.start + 4).map(q => `<tr>${shown.map(c => `<td>${esc(q[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+  <p>${r.used ? `ستُحسب ${r.used} من الصفوف${g ? `، منها ${r.rows[0].after || 0} بتقدير أ بعد المبادرة` : ''}.` : 'لا توجد بيانات صالحة في الأعمدة المختارة.'}${r.skipped ? ` <b>${r.skipped} من القيم غير صالحة وستُستبعد.</b>` : ''}</p>
+  <div class="row"><button type="button" class="btn pri" data-act="pick-ok" data-k="${k}" ${r.used && o.after >= 0 ? '' : 'disabled'}>اعتماد البيانات</button><button type="button" class="btn quiet" data-act="pick-no" data-k="${k}">إلغاء الملف</button></div></div>`;
+}
+const measureView = (m, k) => `<section class="card stack" data-m="${k}"><div class="row sp"><h2>${TYPES[m.type][0]}</h2><button type="button" class="btn del" data-act="del-measure" data-k="${k}">حذف الشاهد</button></div>
+  <div class="form"><label class="fld"><span>عنوان الشاهد</span>${inp(`${k}.title`, m.title, `placeholder="${{ exam: 'مثال: اختبار نهاية الفصل، الصف 7/1', grades: 'مثال: تقديرات الرياضيات، الصف السابع', mastery: 'مثال: نسبة الإتقان في الفصل الأول', test: 'مثال: اختبار وحدة الكسور', observation: 'مثال: بطاقة ملاحظة التعاون', interview: 'مثال: مقابلة أولياء الأمور', survey: 'مثال: استبانة الرضا' }[m.type]}"`)}</label>
+  ${m.type === 'test' ? `<label class="fld"><span>الدرجة العظمى</span>${inp(`${k}.max`, m.max, 'inputmode="decimal"')}</label>` : m.type === 'exam' ? `<label class="fld"><span>يُعد الطالب متقنًا إذا حصل على</span><select data-p="${k}.cut" data-re="1">${[['90', '90% فأكثر'], ['80', '80% فأكثر'], ['65', '65% فأكثر'], ['50', '50% فأكثر']].map(([v, t]) => `<option value="${v}" ${m.cut === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : m.type === 'grades' ? `<label class="fld"><span>التقديرات التي تُعد إتقانًا</span><select data-p="${k}.cut" data-re="1">${Analysis.CUTS.map((t, i) => `<option value="${i}" ${m.cut === String(i) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : m.type === 'mastery' ? '' : `<label class="fld"><span>عدد المشاركين</span>${inp(`${k}.n`, m.n, 'inputmode="numeric"')}</label>`}
   ${m.type === 'observation' ? `<label class="fld"><span>مقياس التقدير</span><select data-p="${k}.scale" data-re="1">${['3', '4', '5'].map(s => `<option value="${s}" ${m.scale === s ? 'selected' : ''}>من 1 إلى ${s}</option>`).join('')}</select></label>` : ''}</div>
   ${m.type === 'test' ? `<fieldset><legend>تصميم القياس</legend><div class="pick">${Object.entries(DESIGNS).map(([v, t]) => `<label><input type="radio" name="d${k}" value="${v}" data-p="${k}.design" data-re="1" ${m.design === v ? 'checked' : ''}><b>${t[0]}</b><span>${t[1]}</span></label>`).join('')}</div></fieldset>` : ''}
   ${gridView(m, k)}
@@ -691,7 +887,7 @@ function editor() {
   return `<form class="stack-l" id="ed" novalidate><h1>${Store.items.some(i => i.id === d.id) ? 'تعديل المبادرة' : 'مبادرة جديدة'}</h1>
   <section class="card stack"><h2>بيانات المبادرة</h2><div class="form">${fld('title', 'اسم المبادرة', 'required')}${fld('specialty', 'التخصص', 'required list="specs"')}<datalist id="specs">${SPECS.map(s => `<option value="${s}">`).join('')}</datalist>${fld('owner', 'المنفذون')}${fld('period', 'فترة التنفيذ', 'placeholder="مثال: الفصل الأول 2026/2027"')}${fld('target', 'الفئة المستهدفة', 'placeholder="مثال: الصف السابع"')}${fld('count', 'عدد المستفيدين', 'inputmode="numeric"')}${area('summary', 'نبذة عن المبادرة', 3)}${area('goals', 'الأهداف', 2, 'اكتب هدفًا يمكن قياسه، مثل: رفع متوسط الفهم القرائي بمقدار درجتين.')}${area('steps', 'خطوات التنفيذ', 3)}${fld('link', 'رابط الشواهد والصور', 'type="url" dir="ltr" placeholder="https://"', true)}</div></section>
   ${d.measures.map(measureView).join('')}
-  <section class="card stack"><h2>${d.measures.length ? 'أضف أداة قياس أخرى' : 'كيف قستم الأثر؟'}</h2><p class="muted">${d.measures.length ? 'اتفاق أكثر من أداة على النتيجة نفسها يعزز الثقة بها.' : 'اختر أداة القياس، ويمكنك إضافة أكثر من واحدة.'} <a href="#/guide">أي أداة تناسبنا؟</a></p><div class="pick">${Object.entries(TYPES).map(([k, t]) => `<button type="button" data-act="add-measure" data-v="${k}"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div></section>
+  <section class="card stack"><h2>${d.measures.length ? 'أضف شاهدًا آخر' : 'ما شواهد الأثر؟'}</h2><p class="muted">${d.measures.length ? 'اتفاق أكثر من شاهد على النتيجة نفسها يعزز الثقة بها.' : 'اختر نوع الشاهد، ويمكنك إضافة أكثر من واحد. لا يشترط وجود اختبار أو مجموعة ضابطة.'} <a href="#/guide">أي شاهد يناسبنا؟</a></p><div class="pick">${Object.entries(TYPES).map(([k, t]) => `<button type="button" data-act="add-measure" data-v="${k}"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div></section>
   <section class="card stack"><h2>صياغة الأثر</h2><div class="live"><p class="pre" id="auto">${esc(autoText())}</p></div><button type="button" class="btn" data-act="use-auto">انسخ الصياغة إلى الخانة لتعديلها</button><div class="form">${area('impact', 'الصياغة المعتمدة', 6, 'إذا تركتها فارغة تظهر الصياغة التلقائية وتتحدث مع البيانات.')}${area('next', 'التوصيات والخطوات القادمة', 3)}</div></section>
   <div class="bar row noprint"><button class="btn pri">حفظ المبادرة</button><button type="button" class="btn quiet" data-act="cancel">إلغاء</button></div></form>`;
 }
@@ -705,9 +901,9 @@ const redraw = (k, focus) => { const s = $(`[data-m="${k}"]`), g = $('.grid', s)
 
 function guide() {
   const row = (...c) => `<tr>${c.map((x, i) => i ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`, tb = (h, r) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`;
-  return `<div class="stack-l"><section class="stack"><h1>كيف نقيس الأثر؟</h1><p>الأثر هو التغير الذي حدث بسبب المبادرة، وليس عدد الأنشطة ولا عدد الحضور. ولقياسه نحتاج إلى مقارنة: قبل وبعد، أو مجموعة شاركت بأخرى لم تشارك.</p></section>
+  return `<div class="stack-l"><section class="stack"><h1>كيف نقيس الأثر؟</h1><p>الأثر هو التغير الذي حدث بسبب المبادرة، وليس عدد الأنشطة ولا عدد الحضور. ولقياسه نحتاج إلى مقارنة: قبل وبعد، أو مجموعة شاركت بأخرى لم تشارك. ولا يشترط اختبار خاص؛ فتقديرات المادة ونسبة الإتقان شواهد مقبولة أيضًا.</p></section>
   <section class="card stack"><h2>خطوات القياس</h2><ol class="notes"><li><b>حدد التغير المطلوب</b> بعبارة واحدة: من سيتغير، وفي ماذا، وبأي مقدار.</li><li><b>قِس قبل أن تبدأ.</b> القياس القبلي لا يمكن تعويضه لاحقًا.</li><li><b>اختر مجموعة ضابطة إن أمكن:</b> صف مشابه يدرس المحتوى نفسه من دون المبادرة.</li><li><b>نفّذ المبادرة</b> وسجّل الملاحظات خلالها.</li><li><b>قِس بعدها بالأداة نفسها</b> وفي ظروف مشابهة.</li><li><b>أدخل البيانات في المنصة</b> واقرأ النتيجة مع حدودها.</li></ol></section>
-  <section class="card stack"><h2>أي أداة تناسب مبادرتك؟</h2>${tb(['ما تريد قياسه', 'الأداة', 'ما تحتاج إليه'], [row('التحصيل والمعرفة', 'اختبار قبلي وبعدي', 'درجات الطلبة، ويُفضَّل وجود مجموعة ضابطة'), row('السلوك والمهارات العملية', 'الملاحظة', 'بطاقة من 4 إلى 8 معايير واضحة'), row('الأسباب والتجارب الشخصية', 'المقابلة', '6 إلى 12 مشاركًا وأسئلة مفتوحة'), row('الرضا والاتجاهات', 'الاستبانة', 'عبارات قصيرة وعدد كافٍ من المجيبين')])}</section>
+  <section class="card stack"><h2>أي شاهد يناسب مبادرتك؟</h2>${tb(['ما تريد قياسه', 'الشاهد', 'ما تحتاج إليه'], [row('إتقان المهارات في الاختبار سؤالًا سؤالًا', 'تحليل الورقة الامتحانية', 'ملف Excel فيه درجات الطلبة في كل سؤال'), row('مستوى التحصيل في المادة', 'تقديرات المادة', 'عدد الطلبة في كل تقدير، ويُفضَّل قبل المبادرة وبعدها'), row('إتقان الصفوف أو المهارات', 'نسبة الإتقان', 'ملف Excel فيه النسب أو درجات الطلبة'), row('أثر وحدة أو مهارة محددة', 'اختبار قبلي وبعدي', 'درجات الطلبة، ويُفضَّل وجود مجموعة ضابطة'), row('السلوك والمهارات العملية', 'الملاحظة', 'بطاقة من 4 إلى 8 معايير واضحة'), row('الأسباب والتجارب الشخصية', 'المقابلة', '6 إلى 12 مشاركًا وأسئلة مفتوحة'), row('الرضا والاتجاهات', 'الاستبانة', 'عبارات قصيرة وعدد كافٍ من المجيبين')])}</section>
   <section class="card stack"><h2>كيف تقرأ نتيجة الاختبار؟</h2>${tb(['المؤشر', 'السؤال الذي يجيب عنه', 'طريقة القراءة'], [row('الدلالة (p)', 'هل يمكن تفسير الفرق بالصدفة؟', 'أقل من 0.05: الفرق دال إحصائيًا'), row('حجم الأثر (d)', 'ما مقدار الفرق؟', 'نحو 0.2 صغير، 0.5 متوسط، 0.8 فأكثر كبير'), row('فترة الثقة 95%', 'ما مدى دقة التقدير؟', 'كلما ضاقت زادت الدقة'), row('نسبة الكسب المعدل لبلاك', 'هل المبادرة فعالة مقارنة بأقصى كسب ممكن؟', '1.2 فأكثر مقبولة، والمدى من 0 إلى 2')])}</section>
   <section class="card stack"><h2>أي اختبار إحصائي تستخدمه المنصة؟</h2>${tb(['التصميم', 'الاختبار'], [row('قبلي وبعدي لمجموعة واحدة', 'اختبار ت لعينتين مرتبطتين'), row('قبلي وبعدي مع مجموعة ضابطة', 'تحليل التباين المصاحب (ANCOVA) لضبط الفروق القبلية'), row('بعدي فقط مع مجموعة ضابطة', 'اختبار ت لعينتين مستقلتين (Welch)')])}</section></div>`;
 }
@@ -729,7 +925,7 @@ function render() {
   const [, p, raw] = (location.hash || '#/').split('/'); let id = ''; try { id = decodeURIComponent(raw || ''); } catch { }
   const it = Store.items.find(i => i.id === id);
   $('#nav').innerHTML = [['', 'لوحة الأثر'], ['all', 'المبادرات'], ['guide', 'دليل القياس']].map(([k, t]) => `<a href="#/${k}" ${(p || '') === k ? 'aria-current="page"' : ''}>${t}</a>`).join('') + '<a class="btn" href="#/new">أضف مبادرة</a>';
-  if (p === 'new' || (p === 'edit' && it)) { draft = p === 'new' ? normalize({}) : structuredClone(it); tab = {}; draft.measures.forEach(m => { if (m.type === 'test') for (const k of ['rows', 'ctrl']) while (m[k].length < 5) m[k].push(blankRow('test')); }); }
+  if (p === 'new' || (p === 'edit' && it)) { draft = p === 'new' ? normalize({}) : structuredClone(it); tab = {}; picks = {}; draft.measures.forEach(m => { if (m.type === 'test') for (const k of ['rows', 'ctrl']) while (m[k].length < 5) m[k].push(blankRow('test')); }); }
   main.innerHTML = p === 'all' ? all() : p === 'guide' ? guide() : p === 'new' || (p === 'edit' && it) ? editor() : p === 'i' && it ? report(it) : p === 'i' || p === 'edit' ? '<div class="card stack"><h1>لم نجد هذه المبادرة</h1><p>ربما حُذفت أو سُجلت في جهاز آخر.</p><a class="btn" href="#/all">كل المبادرات</a></div>' : home();
 }
 addEventListener('hashchange', route);
@@ -744,13 +940,20 @@ const actions = {
   export: () => download(`مبادرات-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(Store.items, null, 1), 'application/json'),
   send: b => { const i = Store.items.find(x => x.id === b.dataset.id); download(`مبادرة-${i.title.replace(/[\\/:*?"<>|]/g, ' ').slice(0, 60)}.json`, JSON.stringify([nameless(i)], null, 1), 'application/json'); },
   publish: () => { const a = Store.items.filter(i => !i.demo).map(nameless); if (!a.length && !confirm('لا توجد مبادرات غير الأمثلة. هل تريد ملفًا فارغًا؟')) return; download('data.json', JSON.stringify(a, null, 1), 'application/json'); toast(`جُهز الملف وفيه ${a.length} من المبادرات`, 5000); },
-  template: () => download('قالب-الدرجات.csv', '\ufeffالاسم,القبلي,البعدي,المجموعة\r\nطالب 1,10,15,تجريبية\r\nطالب 2,11,12,ضابطة\r\n', 'text/csv'),
+  'paper-del': b => { if (!confirm('هل تريد إزالة بيانات هذه الورقة؟')) return; draft.measures[b.dataset.k][b.dataset.w] = null; dirty = true; redraw(+b.dataset.k); },
+  'pick-no': b => { delete picks[b.dataset.k]; redraw(+b.dataset.k); },
+  'pick-ok': b => {
+    const k = +b.dataset.k, m = draft.measures[k], p = picks[k], r = Importer.tabulate(p.sheets[p.s].rows, p.o);
+    if (m.rows.some(x => String(x.before).trim() || String(x.after).trim()) && !confirm('ستُستبدل الأرقام الحالية ببيانات الملف. هل تريد المتابعة؟')) return;
+    m.rows = r.rows; delete picks[k]; dirty = true; redraw(k); toast(`اعتُمدت ${r.used} من الصفوف${r.skipped ? `، واستُبعدت ${r.skipped} من القيم` : ''}`, 5000);
+  },
+  template: b => b.dataset.v === 'grades' ? download('قالب-التقديرات.csv', '\ufeffالاسم,الدرجة قبل,الدرجة بعد\r\nطالب 1,72,91\r\nطالب 2,85,88\r\n', 'text/csv') : b.dataset.v === 'mastery' ? download('قالب-نسبة-الإتقان.csv', '\ufeffالصف,نسبة الإتقان قبل,نسبة الإتقان بعد\r\n7/1,55%,68%\r\n7/2,61%,70%\r\n', 'text/csv') : download('قالب-الدرجات.csv', '\ufeffالاسم,القبلي,البعدي,المجموعة\r\nطالب 1,10,15,تجريبية\r\nطالب 2,11,12,ضابطة\r\n', 'text/csv'),
   tab: b => { tab[b.dataset.k] = b.dataset.v; redraw(+b.dataset.k, `[data-v="${b.dataset.v}"]`); },
   'add-rows': b => { const m = draft.measures[b.dataset.k], k = b.dataset.key, n = m[k].length; m[k].push(...blanks(m.type, +b.dataset.n)); dirty = true; redraw(+b.dataset.k, `[data-p^="${b.dataset.k}.${k}.${n}."]`); },
   'del-row': b => { const m = draft.measures[b.dataset.k]; m.rows.splice(+b.dataset.i, 1); if (!m.rows.length) m.rows.push(blankRow(m.type)); dirty = true; redraw(+b.dataset.k); },
   'clear-rows': b => { if (!confirm('هل تريد مسح درجات المجموعتين في هذه الأداة؟')) return; const m = draft.measures[b.dataset.k]; m.rows = blanks('test', 10); m.ctrl = blanks('test', 10); dirty = true; redraw(+b.dataset.k); },
   'add-measure': b => { draft.measures.push(newMeasure(b.dataset.v)); dirty = true; tab = {}; const k = draft.measures.length - 1; main.innerHTML = editor(); const s = $(`[data-m="${k}"]`); s.scrollIntoView(); $('input', s).focus({ preventScroll: true }); },
-  'del-measure': b => { if (!confirm('هل تريد حذف هذه الأداة وبياناتها؟')) return; draft.measures.splice(+b.dataset.k, 1); tab = {}; dirty = true; main.innerHTML = editor(); },
+  'del-measure': b => { if (!confirm('هل تريد حذف هذا الشاهد وبياناته؟')) return; draft.measures.splice(+b.dataset.k, 1); tab = {}; picks = {}; dirty = true; main.innerHTML = editor(); },
   'use-auto': () => { const t = Analysis.impactText(draft); if (!t) return toast('أدخل بيانات القياس أولًا'); if (draft.impact && draft.impact !== t && !confirm('سيُستبدل النص الموجود في الخانة. هل تريد المتابعة؟')) return; draft.impact = t; $('[data-p="impact"]').value = t; dirty = true; },
   cancel: () => { location.hash = Store.items.some(i => i.id === draft.id) ? '#/i/' + encodeURIComponent(draft.id) : '#/all'; },
 };
@@ -758,6 +961,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('label.btn')) { e.preventDefault(); $('input', e.target).click(); } });
 main.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.pick) {
+    const p = picks[t.dataset.k], key = t.dataset.pick;
+    if (key === 'max' && e.type === 'input') { p.o.max = t.value; return; }
+    if (key === 's') { p.s = +t.value; p.o = Importer.guess(p.sheets[p.s].rows, draft.measures[t.dataset.k].type); } else p.o[key] = ['text', 'before', 'after'].includes(key) ? +t.value : t.value;
+    return redraw(+t.dataset.k, `[data-pick="${key}"]`);
+  }
   if (t.dataset.filter) { filt[t.dataset.filter] = t.value; $('#list').innerHTML = filtered(); return; }
   if (!t.dataset.p) return;
   dirty = true; setPath(t.dataset.p, t.value);
@@ -768,12 +977,27 @@ main.addEventListener('input', e => {
   live(k);
 });
 main.addEventListener('change', async e => {
-  const t = e.target, file = t.files?.[0]; if (!file) return;
+  const t = e.target, file = t.files?.[0]; if (t.dataset.pick === 'max') return redraw(+t.dataset.k); if (!file) return;
   try {
     if (t.dataset.file === 'backup') {
       const a = JSON.parse(await file.text()); if (!Array.isArray(a)) throw 0;
       let added = 0, updated = 0, kept = 0;
       await guard(async () => { for (const i of a.map(normalize).filter(x => x && x.title)) { const old = Store.items.find(x => x.id === i.id); if (old && old.updatedAt >= i.updatedAt) { kept++; continue; } await Store.save({ ...i, rev: old ? old.rev : 0 }, true); old ? updated++ : added++; } render(); toast(`أُضيفت ${added}، حُدّثت ${updated}، بقيت كما هي ${kept}`); });
+    } else if (t.dataset.file === 'paper') {
+      if (/\.xls$/i.test(file.name)) return toast('صيغة xls قديمة. افتح الملف في Excel واحفظه بصيغة xlsx ثم ارفعه.', 7000);
+      const k = +t.dataset.k, p = Importer.paper(await Importer.readSheets(file));
+      if (!p || p.empty) return toast(p ? 'الملف صحيح، لكن لا توجد فيه درجات للأسئلة.' : 'لم نجد صف الأسئلة (س1، س2…) وتحته صف الدرجة العليا. تأكد أنه ملف تحليل الورقة الامتحانية.', 8000);
+      draft.measures[k][t.dataset.w] = { ...p, file: file.name }; dirty = true; redraw(k); toast(`قُرئت درجات ${p.rows.length} من الطلبة في ${p.items.length} من الأسئلة`, 5000);
+    } else if (t.dataset.file === 'table') {
+      if (/\.xls$/i.test(file.name)) return toast('صيغة xls قديمة. افتح الملف في Excel واحفظه بصيغة xlsx ثم ارفعه.', 7000);
+      const k = +t.dataset.k, sheets = await Importer.readSheets(file); if (!sheets.length || !sheets[0].rows.length) return toast('الملف فارغ.');
+      const p = Importer.paper(sheets);
+      if (p && !p.empty) { // رُفع ملف الورقة الامتحانية في خانة أخرى
+        const m = { ...newMeasure('exam'), title: draft.measures[k].title, after: { ...p, file: file.name } }, used = draft.measures[k].rows.some(x => String(x.before).trim() || String(x.after).trim());
+        used ? draft.measures.push(m) : draft.measures[k] = m; dirty = true; picks = {}; main.innerHTML = editor(); $(`[data-m="${used ? draft.measures.length - 1 : k}"]`).scrollIntoView();
+        return toast('هذا ملف تحليل ورقة امتحانية، فأُضيف كشاهد من هذا النوع.', 6000);
+      }
+      picks[k] = { sheets, s: 0, o: Importer.guess(sheets[0].rows, draft.measures[k].type) }; redraw(k);
     } else {
       const k = +t.dataset.k, m = draft.measures[k], r = Importer.map(await Importer.read(file), m.design === 'postonly');
       if (!r.found || !(r.main.length + r.ctrl.length)) return toast('لم نجد أعمدة الدرجات. سمِّ الأعمدة: الاسم، القبلي، البعدي.', 6000);
@@ -789,8 +1013,8 @@ main.addEventListener('paste', e => {
   const p = e.target.dataset?.p, text = e.clipboardData.getData('text/plain');
   if (!p || !e.target.closest('.grid') || !/[\t\n]/.test(text.trim())) return;
   e.preventDefault();
-  const [k, key, i, ...rest] = p.split('.'), m = draft.measures[k], cols = { test: m.design === 'postonly' ? ['name', 'post'] : ['name', 'pre', 'post'], observation: ['text', 'before', 'after'], interview: ['text', 'pos', 'neu', 'neg'], survey: ['text', 'c.0', 'c.1', 'c.2', 'c.3', 'c.4'] }[m.type], c0 = cols.indexOf(rest.join('.'));
-  text.replace(/\r/g, '').replace(/\n+$/, '').split('\n').forEach((line, y) => { const r = +i + y; while (m[key].length <= r) m[key].push(blankRow(m.type)); line.split('\t').forEach((v, x) => { const c = cols[c0 + x]; if (c) setPath(`${k}.${key}.${r}.${c}`, v.trim()); }); });
+  const [k, key, i, ...rest] = p.split('.'), m = draft.measures[k], cols = { grades: ['before', 'after'], mastery: ['text', 'before', 'after'], test: m.design === 'postonly' ? ['name', 'post'] : ['name', 'pre', 'post'], observation: ['text', 'before', 'after'], interview: ['text', 'pos', 'neu', 'neg'], survey: ['text', 'c.0', 'c.1', 'c.2', 'c.3', 'c.4'] }[m.type], c0 = cols.indexOf(rest.join('.'));
+  text.replace(/\r/g, '').replace(/\n+$/, '').split('\n').forEach((line, y) => { const r = +i + y; if (m.type === 'grades' && r > 4) return; while (m[key].length <= r) m[key].push(blankRow(m.type)); line.split('\t').forEach((v, x) => { const c = cols[c0 + x]; if (c) setPath(`${k}.${key}.${r}.${c}`, v.trim()); }); });
   dirty = true; redraw(+k);
 });
 main.addEventListener('submit', e => {
@@ -801,7 +1025,7 @@ main.addEventListener('submit', e => {
   const btn = $('.bar .pri'); btn.disabled = true;
   guard(async () => {
     const o = structuredClone(draft); o.title = o.title.trim(); o.specialty = o.specialty.trim();
-    o.measures.forEach(m => { const full = r => Object.values(r).flat().some(v => String(v).trim()); m.rows = m.rows.filter(full); if (m.ctrl) m.ctrl = m.ctrl.filter(full); if (m.type !== 'test' && !m.rows.length) m.rows = blanks(m.type, 1); });
+    o.measures.forEach(m => { const full = r => Object.values(r).flat().some(v => String(v).trim()); if (m.type === 'grades' || m.type === 'exam') return; m.rows = m.rows.filter(full); if (m.ctrl) m.ctrl = m.ctrl.filter(full); if (m.type !== 'test' && !m.rows.length) m.rows = blanks(m.type, 1); });
     const s = await Store.save(o); dirty = false; location.hash = '#/i/' + encodeURIComponent(s.id); toast('حُفظت المبادرة');
   }).finally(() => { btn.disabled = false; });
 });
