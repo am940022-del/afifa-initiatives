@@ -11,7 +11,7 @@ const Analysis = (() => {
   const BANDS = [['أ', 90, '90–100%'], ['ب', 80, '80–89%'], ['ج', 65, '65–79%'], ['د', 50, '50–64%'], ['هـ', 0, 'أقل من 50%']];
   const bands = (a, max) => {
     const c = BANDS.map(() => 0);
-    a.forEach(x => c[BANDS.findIndex(b => x / max * 100 >= b[1])]++);
+    a.forEach(x => c[BANDS.findIndex(b => x / max * 100 >= b[1] - 1e-9)]++);
     return c.map(k => k / a.length * 100);
   };
   const thin = msg => ({ ok: false, msg });
@@ -113,21 +113,24 @@ const Analysis = (() => {
   }
 
   const pct = x => f(x, 1) + '%', turn = d => Math.abs(d) < 0.05 ? 0 : Math.sign(d);
-  const CUTS = ['أ فقط', 'أ و ب', 'أ و ب و ج', 'أ إلى د'];
+  const MASTERY = 75; // الحد المعتمد في المدرسة: 75% من درجة الاختبار
+  const count = (x, n, p) => `${x} من ${n} (${pct(p)})`;
   function grades(m) {
-    const cut = Math.min(3, Math.max(0, num(m.cut) ?? 1)); let invalid = 0;
+    let invalid = 0, clash = false;
     const col = k => BANDS.map((_, i) => { const raw = String(m.rows?.[i]?.[k] ?? '').trim(), v = num(raw); if (raw && (v == null || v < 0 || !Number.isInteger(v))) { invalid++; return 0; } return v || 0; });
-    const side = c => { const n = S.sum(c); return n ? { c, n, p: c.map(x => x / n * 100), mastery: S.sum(c.slice(0, cut + 1)) / n * 100 } : null; };
-    const b = side(col('before')), a = side(col('after')), excluded = { missing: 0, invalid };
+    const side = k => { const c = col(k), n = S.sum(c); if (!n) return null; const raw = String(m.mast?.[k] ?? '').trim(); let v = num(raw);
+      if (raw && !(Number.isInteger(v) && v >= c[0] + c[1] && v <= c[0] + c[1] + c[2])) { clash = true; v = null; } // 75% تقع داخل تقدير ج
+      return { c, n, p: c.map(x => x / n * 100), mn: v, mastery: v == null ? null : v / n * 100 }; };
+    const b = side('before'), a = side('after'), excluded = { missing: 0, invalid };
     if (!a) return { ...thin('أدخل عدد الطلبة في كل تقدير بعد المبادرة، أو ارفع ملف Excel.'), excluded };
-    const r = { ok: true, type: 'grades', before: b, after: a, cut, excluded, notes: [] }, def = `نسبة الإتقان (الحاصلون على ${CUTS[cut]})`;
-    if (!b) return { ...r, verdict: 'info', headline: `حصل ${a.c[0]} من أصل ${a.n} على تقدير أ (${pct(a.p[0])})`,
-      text: `حصل ${a.c[0]} من أصل ${a.n} من الطلبة على تقدير أ في المادة، أي ${pct(a.p[0])}. وبلغت ${def} ${pct(a.mastery)}.`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
-    const dA = turn(a.p[0] - b.p[0]), dM = turn(a.mastery - b.mastery), dir = dA * dM < 0 ? 0 : dA || dM;
+    const r = { ok: true, type: 'grades', before: b, after: a, excluded, notes: clash ? ['عدد المتقنين لا يتوافق مع أعداد التقديرات، فلم تُحسب نسبة الإتقان. يجب ألا يقل عن مجموع أ و ب، وألا يزيد على مجموع أ و ب و ج.'] : [] };
+    if (!b) return { ...r, verdict: 'info', headline: `تقدير أ: ${count(a.c[0], a.n, a.p[0])}${a.mn == null ? '' : `، ونسبة الإتقان ${pct(a.mastery)}`}`,
+      text: `حصل ${a.c[0]} من أصل ${a.n} من الطلبة على تقدير أ في المادة، أي ${pct(a.p[0])}.${a.mn == null ? '' : ` وبلغ عدد المتقنين (${MASTERY}% فأكثر) ${count(a.mn, a.n, a.mastery)}.`}`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+    const dA = turn(a.p[0] - b.p[0]), dM = a.mn == null || b.mn == null ? 0 : turn(a.mastery - b.mastery), dir = dA * dM < 0 ? 0 : dA || dM;
     if (dA * dM < 0) r.notes.push('تغيرت نسبة تقدير أ ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع التقديرات كاملًا.');
     return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none',
       headline: dA ? `${dA > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الحاصلين على تقدير أ من ${pct(b.p[0])} إلى ${pct(a.p[0])}` : dM ? `${dM > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery)} إلى ${pct(a.mastery)}` : `بقيت نسبة الحاصلين على تقدير أ عند ${pct(a.p[0])}`,
-      text: `كان عدد الحاصلين على تقدير أ ${b.c[0]} من أصل ${b.n} (${pct(b.p[0])}) قبل المبادرة، وأصبح ${a.c[0]} من أصل ${a.n} (${pct(a.p[0])}) بعدها. وتغيرت ${def} من ${pct(b.mastery)} إلى ${pct(a.mastery)}.`,
+      text: `كان عدد الحاصلين على تقدير أ ${b.c[0]} من أصل ${b.n} (${pct(b.p[0])}) قبل المبادرة، وأصبح ${a.c[0]} من أصل ${a.n} (${pct(a.p[0])}) بعدها.${a.mn == null ? '' : ` ${b.mn == null ? 'وبلغ' : `وكان عدد المتقنين (${MASTERY}% فأكثر) ${count(b.mn, b.n, b.mastery)}، وأصبح`}${b.mn == null ? ` عدد المتقنين (${MASTERY}% فأكثر)` : ''} ${count(a.mn, a.n, a.mastery)}.`}`,
       limit: 'المقارنة وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
   }
   function mastery(m) {
@@ -153,7 +156,7 @@ const Analysis = (() => {
 
   /* تحليل الورقة الامتحانية: درجات الطلبة في كل سؤال */
   const HARD = d => d < 0.5 ? ['صعب جدًا', 'neg'] : d < 0.65 ? ['صعب', 'demo'] : d > 0.9 ? ['سهل جدًا', 'pos'] : ['متوسط', 'none'];
-  function paper(set, cut) {
+  function paper(set) {
     if (!set || !set.items?.length) return null;
     const items = set.items.map(q => ({ q: q.q, max: num(q.max) })), total = S.sum(items.map(q => q.max)); let invalid = 0;
     const students = (set.rows || []).map(r => {
@@ -165,24 +168,24 @@ const Analysis = (() => {
     const sums = students.map(r => r.sum), m = S.mean(sums), share = t => { const c = students.filter(r => r.p >= t - 1e-9).length; return { n: c, p: c / n * 100 }; };
     const lv = (set.levels?.length ? set.levels.map(l => ({ name: l.name, min: num(l.min) })) : BANDS.map(b => ({ name: b[0], min: b[1] / 100 * total }))).filter(l => l.min != null).sort((a, b) => b.min - a.min).map(l => ({ ...l, n: 0 }));
     students.forEach(r => { const l = lv.find(x => r.sum >= x.min - 1e-9) || lv.at(-1); l.n++; r.level = l.name; });
-    return { n, total, invalid, students, mean: m, meanP: m / total * 100, median: med(sums), sd: Math.sqrt(S.mean(sums.map(x => (x - m) ** 2))), hi: Math.max(...sums), lo: Math.min(...sums), top: share(90), mastery: share(cut), pass: share(50), levels: lv.map(l => ({ ...l, p: l.n / n * 100 })),
+    return { n, total, invalid, students, mean: m, meanP: m / total * 100, median: med(sums), sd: Math.sqrt(S.mean(sums.map(x => (x - m) ** 2))), hi: Math.max(...sums), lo: Math.min(...sums), top: share(90), mastery: share(MASTERY), pass: share(50), levels: lv.map(l => ({ ...l, p: l.n / n * 100 })),
       items: items.map((q, i) => { const v = students.map(r => r.s[i]).filter(x => x != null), k = v.length || 1, avg = v.length ? S.mean(v) : 0, pass = v.filter(x => x >= q.max / 2).length; return { ...q, n: v.length, mean: avg, median: v.length ? med(v) : 0, pass, passP: pass / k * 100, full: v.filter(x => x === q.max).length, zero: v.filter(x => x === 0).length, d: avg / q.max }; }).filter(q => q.n) };
   }
   function exam(m) {
-    const cut = num(m.cut) || 80, a = paper(m.after, cut), b = paper(m.before, cut), excluded = { missing: 0, invalid: 0 };
+    const a = paper(m.after), b = paper(m.before), excluded = { missing: 0, invalid: 0 };
     if (!a) return { ...thin('ارفع ملف تحليل الورقة الامتحانية ليظهر التحليل.'), excluded };
-    const bad = a.invalid + (b ? b.invalid : 0), r = { ok: true, type: 'exam', cut, before: b, after: a, excluded, notes: bad ? [`استُبعدت ${bad} من درجات الأسئلة لأنها غير صالحة أو أعلى من درجة السؤال، فراجعها في الملف.`] : [] };
+    const bad = a.invalid + (b ? b.invalid : 0), r = { ok: true, type: 'exam', before: b, after: a, excluded, notes: bad ? [`استُبعدت ${bad} من درجات الأسئلة لأنها غير صالحة أو أعلى من درجة السؤال، فراجعها في الملف.`] : [] };
     const byD = [...a.items].sort((x, y) => x.d - y.d), hard = byD.filter(q => q.d < 0.5), easy = byD.filter(q => q.d > 0.9), nm = l => l.map(q => q.q).join('، ');
     const weak = hard.length ? ` والأسئلة الصعبة جدًا (معامل أقل من 0.5): ${nm(hard)}، وتحتاج مهاراتها إلى إعادة تدريس.` : ' ولا توجد أسئلة صعبة جدًا (معامل أقل من 0.5).';
     if (a.n < 15) r.notes.push('عدد الطلبة قليل (أقل من 15)، فتتأثر النسب كثيرًا بنتيجة طالب واحد.');
     r.hard = hard; r.easy = easy;
-    const now = `المتوسط ${f(a.mean)} من ${f(a.total)} (${pct(a.meanP)})، وحصل ${a.top.n} على تقدير أ (90% فأكثر)، وبلغت نسبة الإتقان (${cut}% فأكثر) ${pct(a.mastery.p)}، ونسبة النجاح ${pct(a.pass.p)}`;
-    if (!b) return { ...r, verdict: 'info', headline: `نسبة الإتقان ${pct(a.mastery.p)}، ومتوسط الدرجات ${pct(a.meanP)}`, text: `حُللت نتائج ${a.n} من الطلبة في ${a.items.length} من الأسئلة. ${now}.${weak}`,
+    const now = `عدد المتقنين (${MASTERY}% فأكثر) ${count(a.mastery.n, a.n, a.mastery.p)}، والحاصلون على تقدير أ (90% فأكثر) ${count(a.top.n, a.n, a.top.p)}، والناجحون ${count(a.pass.n, a.n, a.pass.p)}، ومتوسط الدرجات ${f(a.mean)} من ${f(a.total)}`;
+    if (!b) return { ...r, verdict: 'info', headline: `نسبة الإتقان ${pct(a.mastery.p)}، وتقدير أ ${pct(a.top.p)}`, text: `حُللت نتائج ${a.n} من الطلبة في ${a.items.length} من الأسئلة. ${now}.${weak}`,
       limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
     const dm = turn(a.meanP - b.meanP), dk = turn(a.mastery.p - b.mastery.p), dir = dm * dk < 0 ? 0 : dm || dk;
     if (dm * dk < 0) r.notes.push('تغير المتوسط ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع المستويات.');
     return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none', headline: dk ? `${dk > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery.p)} إلى ${pct(a.mastery.p)}` : dm ? `${dm > 0 ? 'ارتفع' : 'انخفض'} متوسط الدرجات من ${pct(b.meanP)} إلى ${pct(a.meanP)}` : 'لم يتغير المتوسط ولا نسبة الإتقان',
-      text: `قورنت ورقة ما قبل المبادرة (${b.n} من الطلبة) بورقة ما بعدها (${a.n}). كان المتوسط ${pct(b.meanP)}، ونسبة الإتقان ${pct(b.mastery.p)}، وعدد الحاصلين على تقدير أ ${b.top.n}. وبعد المبادرة: ${now}.${weak}`,
+      text: `قورنت ورقة ما قبل المبادرة (${b.n} من الطلبة) بورقة ما بعدها (${a.n}). قبل المبادرة: عدد المتقنين ${count(b.mastery.n, b.n, b.mastery.p)}، والحاصلون على تقدير أ ${count(b.top.n, b.n, b.top.p)}، ومتوسط الدرجات ${pct(b.meanP)}. وبعد المبادرة: ${now}.${weak}`,
       limit: 'مقارنة الورقتين وصفية، وتكون أدق إذا تساوتا في الصعوبة وأداهما الطلبة أنفسهم.' };
   }
 
@@ -211,6 +214,6 @@ const Analysis = (() => {
     out.push('حدود النتيجة: ' + [...new Set(rs.map(r => r.limit))].join(' '));
     return out.join('\n\n');
   }
-  return { num, f, pText, run, impactText, BANDS, CUTS, HARD, OPT };
+  return { num, f, pText, run, impactText, BANDS, MASTERY, HARD, OPT };
 })();
 if (typeof module !== 'undefined') module.exports = Analysis;

@@ -113,7 +113,7 @@ const Importer = (() => {
   }
 
   /* ملفات التقديرات ونسب الإتقان: تخمين الأعمدة ثم الحساب بعد اعتماد المستخدم */
-  const { num, BANDS } = Analysis_();
+  const { num, BANDS, MASTERY } = Analysis_();
   const cell = (r, k) => k >= 0 ? String(r[k] ?? '').trim() : '';
   const letter = s => { const c = s.replace(/[\s+\-ـ.]/g, ''); return { 'أ': 0, 'ا': 0, A: 0, 'ب': 1, B: 1, 'ج': 2, C: 2, 'د': 3, D: 3, 'ه': 4, E: 4, F: 4 }[c.toUpperCase()] ?? -1; };
   const isVal = s => num(s) != null || letter(s) >= 0;
@@ -130,24 +130,25 @@ const Importer = (() => {
     const texts = cols.filter(c => !c.val && !c.empty), text = (texts.find(c => /صف|شعب|مهار|وحد|ماد|كفا|معيار/.test(c.label)) || (type === 'mastery' && texts[0]) || {}).k ?? -1;
     const used = [before, after].filter(k => k >= 0), sample = body.flatMap(r => used.map(k => cell(r, k))).filter(Boolean), nums = sample.map(num).filter(x => x != null), top = Math.max(0, ...nums);
     const pctLike = sample.some(s => /[%٪]$/.test(s)) || (nums.length > 0 && top <= 1) || used.some(k => /نسب|[إا]تقان|%|٪/.test(cols[k].label));
-    return { start, cols: cols.filter(c => !c.empty), text, before, after, kind: type === 'grades' ? 'grades' : pctLike ? 'pct' : 'scores', max: String([10, 15, 20, 25, 30, 40, 50, 60, 100].find(x => x >= top) || Math.ceil(top)), cut: '80' };
+    return { start, cols: cols.filter(c => !c.empty), text, before, after, kind: type === 'grades' ? 'grades' : pctLike ? 'pct' : 'scores', max: String([10, 15, 20, 25, 30, 40, 50, 60, 100].find(x => x >= top) || Math.ceil(top)) };
   }
   function tabulate(rows, o) {
     const total = /^\s*(ال)?(مجموع|[إا]جمالي|متوسط|معدل|نسبة العامة)/, body = rows.slice(o.start).filter(r => !r.some(c => total.test(String(c)) && !isVal(String(c).trim()))), max = num(o.max), out = { skipped: 0, used: 0, rows: [] };
-    const get = (r, k) => { const s = cell(r, k); if (!s) return null; const l = letter(s), n = num(s); if (l >= 0) return { l }; if (n == null || !(max > 0) || n < 0 || n > max) { out.skipped++; return null; } return { l: BANDS.findIndex(b => n / max * 100 >= b[1]), p: n / max * 100 }; };
+    const cut = MASTERY; const get = (r, k) => { const s = cell(r, k); if (!s) return null; const l = letter(s), n = num(s); if (l >= 0) { if (o.kind === 'scores') { out.skipped++; return null; } out.letters = true; return { l }; } if (n == null || !(max > 0) || n < 0 || n > max) { out.skipped++; return null; } return { l: BANDS.findIndex(b => n / max * 100 >= b[1] - 1e-9), p: n / max * 100 }; };
     if (o.kind === 'grades') {
-      const c = { before: [0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0] };
-      for (const r of body) { let any = false; for (const k of ['before', 'after']) { const g = get(r, o[k]); if (g) { c[k][g.l]++; any = true; } } if (any) out.used++; }
+      const c = { before: [0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0] }, mast = { before: 0, after: 0 };
+      for (const r of body) { let any = false; for (const k of ['before', 'after']) { const g = get(r, o[k]); if (g) { c[k][g.l]++; if (g.p >= cut - 1e-9) mast[k]++; any = true; } } if (any) out.used++; }
+      out.mast = Object.fromEntries(['before', 'after'].map(k => [k, o[k] >= 0 && !out.letters ? String(mast[k]) : ''])); // الحروف لا تكفي لحساب 75%
       out.rows = BANDS.map((b, i) => ({ text: b[0], before: o.before >= 0 ? String(c.before[i]) : '', after: o.after >= 0 ? String(c.after[i]) : '' }));
     } else if (o.kind === 'pct') {
       const raw = body.flatMap(r => [cell(r, o.before), cell(r, o.after)]).filter(Boolean), frac = raw.length > 0 && raw.every(s => !/[%٪]$/.test(s) && !(num(s) > 1)) && raw.some(s => num(s) > 0);
       const one = s => { if (!s) return ''; const n = num(s); if (n == null || n < 0 || n > 100) { out.skipped++; return ''; } return String(+(frac ? n * 100 : n).toFixed(2)); };
       for (const r of body) { const q = { text: cell(r, o.text), before: one(cell(r, o.before)), after: one(cell(r, o.after)) }; if (q.before || q.after) { out.rows.push(q); out.used++; } }
     } else {
-      const g = new Map(), cut = num(o.cut);
+      const g = new Map();
       for (const r of body) {
         const name = cell(r, o.text) || 'جميع الطلبة'; let any = false;
-        for (const k of ['before', 'after']) { const v = get(r, o[k]); if (!v) continue; if (!g.has(name)) g.set(name, { before: [0, 0], after: [0, 0] }); const t = g.get(name)[k]; t[1]++; any = true; if ((v.p ?? BANDS[v.l][1]) >= cut) t[0]++; }
+        for (const k of ['before', 'after']) { const v = get(r, o[k]); if (!v) continue; if (!g.has(name)) g.set(name, { before: [0, 0], after: [0, 0] }); const t = g.get(name)[k]; t[1]++; any = true; if (v.p >= cut - 1e-9) t[0]++; }
         if (any) out.used++;
       }
       const p = t => t[1] ? String(+(t[0] / t[1] * 100).toFixed(2)) : '';
