@@ -126,9 +126,9 @@ const Analysis = (() => {
     const dA = turn(a.p[0] - b.p[0]), dM = turn(a.mastery - b.mastery), dir = dA * dM < 0 ? 0 : dA || dM;
     if (dA * dM < 0) r.notes.push('تغيرت نسبة تقدير أ ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع التقديرات كاملًا.');
     return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none',
-      headline: dA ? `${dA > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الحاصلين على تقدير أ من ${pct(b.p[0])} إلى ${pct(a.p[0])}` : `بقيت نسبة الحاصلين على تقدير أ عند ${pct(a.p[0])}`,
+      headline: dA ? `${dA > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الحاصلين على تقدير أ من ${pct(b.p[0])} إلى ${pct(a.p[0])}` : dM ? `${dM > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery)} إلى ${pct(a.mastery)}` : `بقيت نسبة الحاصلين على تقدير أ عند ${pct(a.p[0])}`,
       text: `كان عدد الحاصلين على تقدير أ ${b.c[0]} من أصل ${b.n} (${pct(b.p[0])}) قبل المبادرة، وأصبح ${a.c[0]} من أصل ${a.n} (${pct(a.p[0])}) بعدها. وتغيرت ${def} من ${pct(b.mastery)} إلى ${pct(a.mastery)}.`,
-      limit: 'مقارنة التقديرات وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
+      limit: 'المقارنة وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
   }
   function mastery(m) {
     let invalid = 0, missing = 0; const rows = [];
@@ -144,11 +144,11 @@ const Analysis = (() => {
     const both = rows.filter(r => r.before != null), r = { ok: true, type: 'mastery', rows, excluded, notes }, best = [...rows].sort((x, y) => y.after - x.after)[0], low = [...rows].sort((x, y) => x.after - y.after)[0];
     const ends = rows.length > 1 ? ` وأعلى نسبة في «${best.text}» (${pct(best.after)})، وأدناها في «${low.text}» (${pct(low.after)}).` : '';
     if (rows.length > 1) notes.push('المتوسط العام متوسط بسيط للنسب، ولا يراعي اختلاف أعداد الطلبة بين الصفوف.');
-    if (!both.length) { const a = S.mean(rows.map(x => x.after)); return { ...r, before: null, after: a, verdict: 'info', headline: `بلغ متوسط نسبة الإتقان ${pct(a)}`, text: `بلغ متوسط نسبة الإتقان ${pct(a)}.${ends}`, limit: 'لا توجد نسب إتقان سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' }; }
+    if (!both.length) { const a = S.mean(rows.map(x => x.after)); return { ...r, before: null, after: a, verdict: 'info', headline: `بلغ متوسط نسبة الإتقان ${pct(a)}`, text: `بلغ متوسط نسبة الإتقان ${pct(a)}.${ends}`, limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' }; }
     if (both.length < rows.length) notes.push(`حُسب متوسط المقارنة من ${both.length} من أصل ${rows.length} من الصفوف، لأن الباقي بلا نسبة سابقة.`);
     const b = S.mean(both.map(x => x.before)), a = S.mean(both.map(x => x.after)), d = turn(a - b), up = both.filter(x => x.after > x.before).length;
     return { ...r, before: b, after: a, verdict: d > 0 ? 'pos' : d < 0 ? 'neg' : 'none', headline: d ? `${d > 0 ? 'ارتفع' : 'انخفض'} متوسط نسبة الإتقان من ${pct(b)} إلى ${pct(a)}` : `بقي متوسط نسبة الإتقان عند ${pct(a)}`,
-      text: `تغير متوسط نسبة الإتقان من ${pct(b)} قبل المبادرة إلى ${pct(a)} بعدها، وارتفعت النسبة في ${up} من أصل ${both.length}.${ends}`, limit: 'مقارنة نسب الإتقان وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
+      text: `تغير متوسط نسبة الإتقان من ${pct(b)} قبل المبادرة إلى ${pct(a)} بعدها، وارتفعت النسبة في ${up} من أصل ${both.length}.${ends}`, limit: 'المقارنة وصفية، وقد تتأثر باختلاف صعوبة التقويم أو اختلاف الطلبة بين الفترتين.' };
   }
 
   /* تحليل الورقة الامتحانية: درجات الطلبة في كل سؤال */
@@ -178,7 +178,7 @@ const Analysis = (() => {
     r.hard = hard; r.easy = easy;
     const now = `المتوسط ${f(a.mean)} من ${f(a.total)} (${pct(a.meanP)})، وحصل ${a.top.n} على تقدير أ (90% فأكثر)، وبلغت نسبة الإتقان (${cut}% فأكثر) ${pct(a.mastery.p)}، ونسبة النجاح ${pct(a.pass.p)}`;
     if (!b) return { ...r, verdict: 'info', headline: `نسبة الإتقان ${pct(a.mastery.p)}، ومتوسط الدرجات ${pct(a.meanP)}`, text: `حُللت نتائج ${a.n} من الطلبة في ${a.items.length} من الأسئلة. ${now}.${weak}`,
-      limit: 'لا توجد ورقة سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
+      limit: 'لا توجد نتائج سابقة للمقارنة، فهذه الأرقام تصف المستوى الحالي ولا تثبت حدوث تغير.' };
     const dm = turn(a.meanP - b.meanP), dk = turn(a.mastery.p - b.mastery.p), dir = dm * dk < 0 ? 0 : dm || dk;
     if (dm * dk < 0) r.notes.push('تغير المتوسط ونسبة الإتقان في اتجاهين مختلفين، فراجع توزيع المستويات.');
     return { ...r, verdict: dir > 0 ? 'pos' : dir < 0 ? 'neg' : 'none', headline: dk ? `${dk > 0 ? 'ارتفعت' : 'انخفضت'} نسبة الإتقان من ${pct(b.mastery.p)} إلى ${pct(a.mastery.p)}` : dm ? `${dm > 0 ? 'ارتفع' : 'انخفض'} متوسط الدرجات من ${pct(b.meanP)} إلى ${pct(a.meanP)}` : 'لم يتغير المتوسط ولا نسبة الإتقان',
