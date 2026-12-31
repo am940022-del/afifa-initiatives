@@ -27,6 +27,7 @@ createServer(async (req, res) => {
     if (path === '/' && req.method === 'GET') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'" }); return res.end(page); }
     if (path === '/api/health') return send(res, 200, { app: 'impact' });
     if (!path.startsWith('/api/')) return send(res, 404, {});
+    if (path === '/api/initiatives' && req.method === 'GET') return send(res, 200, Object.values(db.items));
     fails = fails.filter(t => t > Date.now() - 60000);
     let code = ''; try { code = decodeURIComponent(req.headers['x-school-code'] || ''); } catch { }
     if (!timingSafeEqual(hash(code), want)) { // الرمز الصحيح لا يتأثر بمحاولات غيره
@@ -34,7 +35,6 @@ createServer(async (req, res) => {
       if (code) fails.push(Date.now());
       return send(res, 401, {});
     }
-    if (path === '/api/initiatives' && req.method === 'GET') return send(res, 200, Object.values(db.items));
     const id = path.match(/^\/api\/initiatives\/([\w-]{1,64})$/)?.[1];
     if (!id || id === '__proto__') return send(res, 404, {});
     if (req.method === 'PUT') {

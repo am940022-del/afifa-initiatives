@@ -44,9 +44,11 @@ const KEY = 'afifa-impact-v1', CODE = 'afifa-impact-code';
 const Store = {
   mode: 'local', items: [], published: [],
   isPublic(i) { return this.published.some(p => p.id === i.id && p.updatedAt >= i.updatedAt); },
-  async sheet(path, opt) { // Google يقبل طلبًا بسيطًا من نوع نص فقط
+  async api(path, opt = {}) { // المشاهدة للجميع، والرمز عند الإضافة والتعديل والحذف. Google يقبل طلبًا من نوع نص فقط
     const id = path.split('/')[1], action = { PUT: 'save', DELETE: 'delete' }[opt.method] || 'list';
-    const send = async code => (await fetch(BACKEND_URL, { method: 'POST', body: JSON.stringify({ code, action, id: id && decodeURIComponent(id), item: opt.body && JSON.parse(opt.body) }) })).json();
+    const send = this.mode === 'sheet'
+      ? async code => (await fetch(BACKEND_URL, { method: 'POST', body: JSON.stringify({ code, action, id: id && decodeURIComponent(id), item: opt.body && JSON.parse(opt.body) }) })).json()
+      : async code => { const x = await fetch('api/' + path, { ...opt, headers: { 'content-type': 'application/json', 'x-school-code': encodeURIComponent(code) } }); return { status: x.status, data: x.ok ? await x.json() : null }; };
     let code = sessionStorage.getItem(CODE) || '', bad = '';
     for (;;) {
       if (action !== 'list' && !code) { code = await askCode(bad); if (!code) throw Object.assign(new Error('cancel'), { status: 'cancel' }); }
@@ -58,15 +60,9 @@ const Store = {
       return r.data;
     }
   },
-  async api(path, opt = {}) {
-    if (this.mode === 'sheet') return this.sheet(path, opt);
-    const res = await fetch('api/' + path, { ...opt, headers: { 'content-type': 'application/json', 'x-school-code': encodeURIComponent(sessionStorage.getItem(CODE) || '') } });
-    if (res.status === 409) throw new Conflict();
-    if (!res.ok) throw Object.assign(new Error('http'), { status: res.status });
-    return res.json();
-  },
   async init() {
     if (BACKEND_URL) this.mode = 'sheet';
+    else if (window.IMPACT_SERVER) this.mode = 'server';
     else if (location.protocol.startsWith('http')) {
       try { const r = await fetch('api/health'); if (r.ok && (await r.json()).app === 'impact') this.mode = 'server'; } catch { }
     }
@@ -92,7 +88,7 @@ const Store = {
   persist(next) { localStorage.setItem(KEY, JSON.stringify(next.filter(i => !this.published.includes(i)))); this.items = next; },
   async save(i, keepTime) {
     i = { ...i, updatedAt: keepTime && i.updatedAt || Date.now() };
-    if (this.mode === 'sheet') i = nameless(i); // الجدول معروض للجميع، فلا تُرسل أسماء الطلبة
+    if (this.mode !== 'local') i = nameless(i); // المبادرات معروضة للجميع، فلا تُرسل أسماء الطلبة
     if (this.mode !== 'local') i = normalize(await this.api('initiatives/' + encodeURIComponent(i.id), { method: 'PUT', body: JSON.stringify(i) }));
     else await this.load(); // قد تكون نافذة أخرى حفظت بيانات جديدة
     const rest = this.items.filter(x => x.id !== i.id);
@@ -117,10 +113,9 @@ function askCode(bad) {
 }
 async function guard(fn) {
   try { return await fn(); } catch (e) {
-    if (e.status === 401) { login(); return; }
     if (e.status === 'cancel') return toast('لم يُحفظ التغيير، لأن الرمز لم يُدخل.');
     if (e.status === 429) return toast('محاولات كثيرة برمز خاطئ. انتظر دقيقة ثم حاول.', 6000);
-    if (e.status === 503) return toast('لم يُضبط رمز المدرسة في جدول Google بعد.', 6000);
+    if (e.status === 503) return toast('لم يُضبط رمز المدرسة بعد.', 6000);
     toast(e instanceof Conflict ? 'عُدّلت هذه المبادرة من جهاز آخر بعد فتحك لها. انسخ تعديلاتك ثم أعد تحميل الصفحة.' : e.name === 'QuotaExceededError' ? 'مساحة التخزين في المتصفح ممتلئة. صدّر نسخة ثم احذف مبادرات قديمة.' : 'لم يتم الحفظ. تحقق من الاتصال ثم حاول مرة أخرى.', 7000);
   }
 }
@@ -271,11 +266,6 @@ function guide() {
 }
 
 /* ---------- التنقل ---------- */
-function login(bad) {
-  $('#nav').innerHTML = '<span style="min-height:44px"></span>';
-  main.innerHTML = `<form class="card stack login" id="login"><h1>دخول المنصة</h1><label class="fld"><span>رمز المدرسة</span><input type="password" name="code" required autocomplete="current-password"></label>${bad ? `<p role="alert" style="color:var(--bad)">${bad}</p>` : ''}<button class="btn pri">دخول</button></form>`;
-  $('input', main).focus();
-}
 let current = '';
 function route() {
   const h = location.hash || '#/';
@@ -384,7 +374,6 @@ main.addEventListener('paste', e => {
 });
 main.addEventListener('submit', e => {
   e.preventDefault();
-  if (e.target.id === 'login') { sessionStorage.setItem(CODE, e.target.code.value.trim()); const b = $('button', e.target); b.disabled = true; b.textContent = 'جارٍ الدخول…'; return Store.load().then(render, x => login(x.status === 401 ? 'الرمز غير صحيح.' : x.status === 429 ? 'محاولات كثيرة. انتظر دقيقة ثم حاول.' : 'تعذر الاتصال بالخادم.')); }
   if (step < 3) return goStep(step + 1);
   if (!goStep(3)) return;
   const btn = $('.bar .pri'); btn.disabled = true;
@@ -399,4 +388,4 @@ document.addEventListener('pointerover', e => { const t = e.target.closest?.('[d
 addEventListener('scroll', () => { tip.hidden = true; }, true);
 
 main.innerHTML = '<p class="muted">جارٍ تحميل المبادرات…</p>';
-Store.init().then(() => { current = location.hash || '#/'; render(); }, e => e.status === 401 || e.status === 429 ? login() : (main.innerHTML = '<div class="card"><h1>تعذر الاتصال بالخادم</h1><p>أعد تحميل الصفحة بعد قليل.</p></div>'));
+Store.init().then(() => { current = location.hash || '#/'; render(); }, () => { main.innerHTML = '<div class="card"><h1>تعذر الاتصال بالخادم</h1><p>أعد تحميل الصفحة بعد قليل.</p></div>'; });

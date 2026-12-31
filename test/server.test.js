@@ -6,7 +6,7 @@ test('الخادم: الرمز والحفظ والتعارض والحذف', asyn
   await new Promise(r => p.stdout.once('data', r));
   const call = (u, method = 'GET', b, code = 'رمز-مدرسة-1') => fetch(`http://127.0.0.1:${PORT}/${u}`, { method, body: b && JSON.stringify(b), headers: { 'x-school-code': encodeURIComponent(code) } });
   assert.equal((await call('')).status, 200);
-  assert.equal((await call('api/initiatives', 'GET', null, 'خطأ')).status, 401);
+  assert.equal((await call('api/initiatives', 'GET', null, '')).status, 200);
   assert.equal((await call('api/initiatives/a', 'PUT', { title: 'x' }, '')).status, 401);
   const a = await (await call('api/initiatives/a', 'PUT', { title: 'أ', rev: 0 })).json();
   assert.equal(a.rev, 1);
@@ -17,7 +17,7 @@ test('الخادم: الرمز والحفظ والتعارض والحذف', asyn
   await call('api/initiatives/a', 'DELETE');
   assert.equal((await (await call('api/initiatives')).json()).length, 0);
   assert.equal(JSON.parse(fs.readFileSync(DATA_FILE)).deleted[0].title, 'أ');
-  for (let i = 0; i < 31; i++) await call('api/initiatives', 'GET', null, 'خطأ' + i);
-  assert.equal((await call('api/initiatives', 'GET', null, 'خطأ')).status, 429);
+  for (let i = 0; i < 31; i++) await call('api/initiatives/a', 'DELETE', null, 'خطأ' + i);
+  assert.equal((await call('api/initiatives/a', 'DELETE', null, 'خطأ')).status, 429);
   assert.equal((await call('api/initiatives')).status, 200);
 });
