@@ -26,3 +26,5 @@ curl -fsSL https://raw.githubusercontent.com/am940022-del/afifa-initiatives/main
 ```
 
 خدمة مستقلة اسمها `mubadarat`. يطبع الأمر رابط المنصة ورمز المعلمين. البيانات في `/var/lib/mubadarat`.
+
+لإضافة رابط https عبر Caddy الموجود على الخادم، بعد توجيه سجل A إليه: `bash /opt/mubadarat/https.sh afifa.example.com`
